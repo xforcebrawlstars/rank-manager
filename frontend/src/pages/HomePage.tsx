@@ -108,11 +108,11 @@ export function HomePage() {
     <div className="container page home-page">
       <section className="hero">
         <div className="hero-copy">
-          <span className="eyebrow">Visão pública · somente leitura</span>
+          <span className="eyebrow">Desempenho · X-Force</span>
           <h1>{latest ? latest.name : 'Sua liga começa aqui'}</h1>
           <p>
             {latest
-              ? `Acompanhe o ranking da temporada ${latest.number}, as patentes e a evolução de cada membro ao longo das temporadas.`
+              ? `Acompanhe o ranking da temporada ${latest.number}, e a evolução de cada membro.`
               : 'Cadastre clubes, membros e temporadas. Os rankings e as patentes são calculados automaticamente.'}
           </p>
 

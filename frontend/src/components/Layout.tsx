@@ -34,8 +34,8 @@ export function Layout() {
               <img src="/xforce-logo.png" alt="" className="brand-logo" />
             </span>
             <span className="brand-text">
-              <strong>Liga dos Clubes</strong>
-              <small>Temporadas, rankings e patentes</small>
+              <strong>X-Force</strong>
+              <small>Buscando sempre melhorar</small>
             </span>
           </NavLink>
 
@@ -68,10 +68,10 @@ export function Layout() {
       <footer className="site-footer">
         <div className="container footer-inner">
           <p>
-            Liga dos Clubes <span className="muted">·</span> dados públicos somente leitura
+            X-Force <span className="muted">·</span> somente leitura
           </p>
           <p className="muted">
-            Patentes de Bronze I a PRO · {new Date().getFullYear()}
+            2020 · {new Date().getFullYear()}
           </p>
         </div>
       </footer>
