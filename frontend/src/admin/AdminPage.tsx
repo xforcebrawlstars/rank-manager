@@ -1,0 +1,77 @@
+import { useState } from 'react'
+import { useAuth } from '../auth/AuthContext'
+import { PageHeader } from '../components/PageHeader'
+import { AdminClubs } from './AdminClubs'
+import { AdminLogin } from './AdminLogin'
+import { AdminMembers } from './AdminMembers'
+import { AdminScores } from './AdminScores'
+import { AdminSeasons } from './AdminSeasons'
+
+const tabs = [
+  { id: 'clubs', label: 'Clubes', icon: '🛡️' },
+  { id: 'members', label: 'Membros', icon: '👥' },
+  { id: 'seasons', label: 'Temporadas', icon: '📅' },
+  { id: 'scores', label: 'Pontuações', icon: '⚡' }
+] as const
+
+type TabId = (typeof tabs)[number]['id']
+
+export function AdminPage() {
+  const { session, isAuthenticated, logout } = useAuth()
+  const [tab, setTab] = useState<TabId>('clubs')
+
+  if (!isAuthenticated || !session) {
+    return <AdminLogin />
+  }
+
+  return (
+    <div className="container page">
+      <PageHeader
+        eyebrow="Área restrita"
+        title="Painel administrativo"
+        description={
+          <>
+            Conectado como <strong>{session.username}</strong>. As alterações são publicadas imediatamente na
+            visão pública.
+          </>
+        }
+        actions={
+          <button type="button" className="btn btn-ghost btn-sm" onClick={logout}>
+            Sair
+          </button>
+        }
+      />
+
+      <div className="admin-note">
+        <span aria-hidden="true">🔐</span>
+        <p>
+          Apenas este painel grava dados. A visão pública é sempre somente leitura. As credenciais e o segredo
+          do token são configurados por variáveis de ambiente no backend.
+        </p>
+      </div>
+
+      <nav className="tabs" aria-label="Seções do painel">
+        {tabs.map(item => (
+          <button
+            key={item.id}
+            type="button"
+            className={`tab${tab === item.id ? ' active' : ''}`}
+            onClick={() => setTab(item.id)}
+            aria-current={tab === item.id ? 'page' : undefined}
+          >
+            <span aria-hidden="true">{item.icon}</span> {item.label}
+          </button>
+        ))}
+      </nav>
+
+      <div className="admin-content">
+        {tab === 'clubs' && <AdminClubs token={session.token} />}
+        {tab === 'members' && <AdminMembers token={session.token} />}
+        {tab === 'seasons' && <AdminSeasons token={session.token} />}
+        {tab === 'scores' && (
+          <AdminScores token={session.token} onGoToSeasons={() => setTab('seasons')} />
+        )}
+      </div>
+    </div>
+  )
+}

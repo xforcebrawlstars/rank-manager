@@ -1,0 +1,73 @@
+namespace ClubeManager.Api.Contracts;
+
+public record SeasonRankingEntryDto(
+    int Position,
+    Guid MemberId,
+    string MemberName,
+    Guid ClubId,
+    string ClubName,
+    int Points,
+    string Patente,
+    int? PreviousPoints,
+    int? DeltaPoints,
+    string? PointsTrend,
+    string? PreviousPatente,
+    string? TierChange);
+
+public record SeasonRankingDto(
+    SeasonDto Season,
+    IReadOnlyList<SeasonRankingEntryDto> Ranking,
+    int TotalMembers,
+    long TotalPoints);
+
+public record OverallRankingEntryDto(
+    int Position,
+    Guid MemberId,
+    string MemberName,
+    Guid? CurrentClubId,
+    string? CurrentClubName,
+    long TotalPoints,
+    int SeasonsPlayed,
+    double AveragePoints,
+    int BestSeasonPoints,
+    string BestSeasonName,
+    int LastSeasonPoints,
+    string? CurrentPatente);
+
+public record ClubRankingEntryDto(
+    int Position,
+    Guid ClubId,
+    string ClubName,
+    long TotalPoints,
+    int ScoredMembers);
+
+public record ClubRankingDto(
+    Guid? SeasonId,
+    SeasonDto? Season,
+    IReadOnlyList<ClubRankingEntryDto> Ranking,
+    long TotalPoints);
+
+public record EvolutionEntryDto(
+    int Position,
+    Guid MemberId,
+    string MemberName,
+    Guid ClubId,
+    string ClubName,
+    Guid SeasonId,
+    int SeasonNumber,
+    int Points,
+    string Patente,
+    int PreviousPoints,
+    string PreviousPatente,
+    int DeltaPoints,
+    string PointsTrend,
+    string TierChange);
+
+public record EvolutionRankingDto(
+    SeasonDto? Season,
+    SeasonDto? PreviousSeason,
+    IReadOnlyList<EvolutionEntryDto> Ranking);
+
+public record TierCountDto(string Patente, int Level, int Count);
+
+public record TierDistributionDto(SeasonDto? Season, IReadOnlyList<TierCountDto> Tiers);

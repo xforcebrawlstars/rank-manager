@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: clube-manager-api
+    runtime: docker
+    plan: free
+    dockerContext: backend
+    dockerfilePath: backend/Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: ConnectionStrings__Supabase
+        sync: false
+      - key: Admin__Username
+        value: admin
+      - key: Admin__Password
+        sync: false
+      - key: Jwt__Key
+        generateValue: true
+      - key: Jwt__Issuer
+        value: clube-manager-api
+      - key: Jwt__Audience
+        value: clube-manager-web
+      - key: Cors__AllowedOrigins
+        sync: false
+      - key: Seed__Demo
+        value: "false"

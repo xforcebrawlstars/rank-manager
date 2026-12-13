@@ -1,0 +1,24 @@
+# Backend .NET
+**/bin/
+**/obj/
+**/*.user
+**/*.suo
+.vs/
+
+# Segredos / configurações locais
+.env
+.env.local
+.env.*.local
+!.env.example
+**/appsettings.Development.json
+**/appsettings.Local.json
+*.local
+
+# Frontend
+**/node_modules/
+frontend/dist/
+frontend/.wrangler/
+
+# Sistema
+.DS_Store
+Thumbs.db
