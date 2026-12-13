@@ -175,7 +175,7 @@ export function AdminScores({
 
             <label className="search-field">
               <span className="sr-only">Buscar membro</span>
-              <span className="search-icon" aria-hidden="true">🔎</span>
+              <span className="search-icon" aria-hidden="true"><i className="fa-solid fa-magnifying-glass" /></span>
               <input
                 type="search"
                 value={search}

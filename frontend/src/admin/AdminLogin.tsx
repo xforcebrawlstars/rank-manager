@@ -27,7 +27,7 @@ export function AdminLogin() {
     <div className="container page login-page">
       <div className="login-card">
         <span className="login-icon" aria-hidden="true">
-          🔐
+          <i className="fa-solid fa-lock" />
         </span>
         <span className="eyebrow">Área restrita</span>
         <h1>Acesso administrativo</h1>

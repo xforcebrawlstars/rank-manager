@@ -72,19 +72,19 @@ export function ClubsPage() {
       />
 
       <section className="stat-grid" aria-label="Resumo de clubes">
-        <StatCard label="Clubes" value={formatPoints(clubs.length)} hint="cadastrados" icon="🛡️" />
-        <StatCard label="Membros" value={formatPoints(members.length)} hint="na liga" icon="👥" />
+        <StatCard label="Clubes" value={formatPoints(clubs.length)} hint="cadastrados" icon={<i className="fa-solid fa-shield-halved" />} />
+        <StatCard label="Membros" value={formatPoints(members.length)} hint="na liga" icon={<i className="fa-solid fa-users" />} />
         <StatCard
           label="Pontos"
           value={formatPoints(totals)}
           hint={selectedSeason ? selectedSeason.name : 'todas as temporadas'}
-          icon="⚡"
+          icon={<i className="fa-solid fa-bolt" />}
         />
         <StatCard
           label="Líder"
           value={leader?.clubName ?? '—'}
           hint={leader ? `${formatPoints(leader.totalPoints)} pontos` : 'sem pontuações'}
-          icon="🏆"
+          icon={<i className="fa-solid fa-trophy" />}
         />
       </section>
 
@@ -124,7 +124,7 @@ export function ClubsPage() {
 
         {clubs.length === 0 ? (
           <div className="state-box state-empty">
-            <span className="state-icon" aria-hidden="true">🛡️</span>
+            <span className="state-icon" aria-hidden="true"><i className="fa-solid fa-shield-halved" /></span>
             <h3>Nenhum clube cadastrado</h3>
             <p>Cadastre o primeiro clube no painel administrativo.</p>
             <Link className="btn btn-primary btn-sm" to="/admin">

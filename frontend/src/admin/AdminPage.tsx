@@ -8,10 +8,10 @@ import { AdminScores } from './AdminScores'
 import { AdminSeasons } from './AdminSeasons'
 
 const tabs = [
-  { id: 'clubs', label: 'Clubes', icon: '🛡️' },
-  { id: 'members', label: 'Membros', icon: '👥' },
-  { id: 'seasons', label: 'Temporadas', icon: '📅' },
-  { id: 'scores', label: 'Pontuações', icon: '⚡' }
+  { id: 'clubs', label: 'Clubes', icon: 'fa-solid fa-shield-halved' },
+  { id: 'members', label: 'Membros', icon: 'fa-solid fa-users' },
+  { id: 'seasons', label: 'Temporadas', icon: 'fa-solid fa-calendar-days' },
+  { id: 'scores', label: 'Pontuações', icon: 'fa-solid fa-bolt' }
 ] as const
 
 type TabId = (typeof tabs)[number]['id']
@@ -43,7 +43,7 @@ export function AdminPage() {
       />
 
       <div className="admin-note">
-        <span aria-hidden="true">🔐</span>
+        <i className="fa-solid fa-lock" aria-hidden="true" />
         <p>
           Apenas este painel grava dados. A visão pública é sempre somente leitura. As credenciais e o segredo
           do token são configurados por variáveis de ambiente no backend.
@@ -59,7 +59,7 @@ export function AdminPage() {
             onClick={() => setTab(item.id)}
             aria-current={tab === item.id ? 'page' : undefined}
           >
-            <span aria-hidden="true">{item.icon}</span> {item.label}
+            <span aria-hidden="true"><i className={item.icon} /></span> {item.label}
           </button>
         ))}
       </nav>

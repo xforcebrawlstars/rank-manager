@@ -69,16 +69,16 @@ export function MembersPage() {
       />
 
       <section className="stat-grid" aria-label="Resumo de membros">
-        <StatCard label="Membros" value={formatPoints(members.length)} hint="cadastrados" icon="👥" />
-        <StatCard label="Clubes" value={formatPoints(clubs.length)} hint="com membros" icon="🛡️" />
-        <StatCard label="Temporadas" value={formatPoints(seasons.length)} hint="registradas" icon="📅" />
-        <StatCard label="Pontos acumulados" value={formatPoints(totalPoints)} hint="de todos os membros" icon="⚡" />
+        <StatCard label="Membros" value={formatPoints(members.length)} hint="cadastrados" icon={<i className="fa-solid fa-users" />} />
+        <StatCard label="Clubes" value={formatPoints(clubs.length)} hint="com membros" icon={<i className="fa-solid fa-shield-halved" />} />
+        <StatCard label="Temporadas" value={formatPoints(seasons.length)} hint="registradas" icon={<i className="fa-solid fa-calendar-days" />} />
+        <StatCard label="Pontos acumulados" value={formatPoints(totalPoints)} hint="de todos os membros" icon={<i className="fa-solid fa-bolt" />} />
       </section>
 
       <div className="filter-bar">
         <label className="search-field">
           <span className="sr-only">Buscar membro</span>
-          <span className="search-icon" aria-hidden="true">🔎</span>
+          <span className="search-icon" aria-hidden="true"><i className="fa-solid fa-magnifying-glass" /></span>
           <input
             type="search"
             value={search}
@@ -161,7 +161,7 @@ export function MembersPage() {
 
           {filtered.length === 0 && (
             <div className="state-box state-empty">
-              <span className="state-icon" aria-hidden="true">🔎</span>
+              <span className="state-icon" aria-hidden="true"><i className="fa-solid fa-magnifying-glass" /></span>
               <h3>Nenhum membro encontrado</h3>
               <p>Ajuste a busca ou o filtro de clube.</p>
             </div>

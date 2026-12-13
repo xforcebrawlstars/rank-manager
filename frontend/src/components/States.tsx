@@ -13,7 +13,7 @@ export function ErrorState({ message, onRetry }: { message: string; onRetry?: ()
   return (
     <div className="state-box state-error" role="alert">
       <span className="state-icon" aria-hidden="true">
-        ⚠️
+        <i className="fa-solid fa-triangle-exclamation" />
       </span>
       <p>{message}</p>
       {onRetry && (
@@ -37,7 +37,7 @@ export function EmptyState({
   return (
     <div className="state-box state-empty">
       <span className="state-icon" aria-hidden="true">
-        🏟️
+        <i className="fa-solid fa-inbox" />
       </span>
       <h3>{title}</h3>
       {description && <p>{description}</p>}

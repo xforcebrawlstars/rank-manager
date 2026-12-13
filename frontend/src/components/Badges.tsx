@@ -27,19 +27,28 @@ export function DeltaBadge({
   if (delta === null || delta === undefined) return <span className="muted">—</span>
 
   const tone = delta > 0 ? 'delta-up' : delta < 0 ? 'delta-down' : 'delta-flat'
+  const trendIcon = delta > 0 ? 'fa-arrow-trend-up' : delta < 0 ? 'fa-arrow-trend-down' : 'fa-minus'
   const title = tierChange ? `Patente: ${tierChange.toLowerCase()}` : undefined
 
   return (
     <span className={`delta ${tone}`} title={title}>
+      <i className={`fa-solid ${trendIcon}`} aria-hidden="true" />
       {formatSigned(delta)}
     </span>
   )
 }
 
 export function PositionBadge({ position }: { position: number }) {
-  const medal = position <= 3 ? ` pos-${position}` : ''
+  if (position <= 3) {
+    return (
+      <span className={`position pos-${position}`} title={`${position}º lugar`}>
+        <i className={`fa-solid ${position === 1 ? 'fa-trophy' : 'fa-medal'}`} aria-hidden="true" />
+        <span className="sr-only">{position}º lugar</span>
+      </span>
+    )
+  }
 
-  return <span className={`position${medal}`}>{position}</span>
+  return <span className="position">{position}</span>
 }
 
 export function Avatar({ name }: { name: string }) {

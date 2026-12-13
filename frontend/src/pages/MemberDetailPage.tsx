@@ -60,7 +60,7 @@ export function MemberDetailPage() {
         }
         actions={
           <Link className="btn btn-ghost btn-sm" to="/membros">
-            ← Voltar para membros
+            <i className="fa-solid fa-arrow-left" aria-hidden="true" /> Voltar para membros
           </Link>
         }
       />
@@ -81,14 +81,14 @@ export function MemberDetailPage() {
       </section>
 
       <section className="stat-grid" aria-label="Resumo do membro">
-        <StatCard label="Pontos acumulados" value={formatPoints(member.totalPoints)} hint="todas as temporadas" icon="⚡" />
-        <StatCard label="Melhor temporada" value={best ? formatPoints(best.points) : '—'} hint={best?.seasonName ?? 'sem registros'} icon="🏆" />
-        <StatCard label="Média por temporada" value={formatPoints(average)} hint={`${ordered.length} temporadas`} icon="📊" />
+        <StatCard label="Pontos acumulados" value={formatPoints(member.totalPoints)} hint="todas as temporadas" icon={<i className="fa-solid fa-bolt" />} />
+        <StatCard label="Melhor temporada" value={best ? formatPoints(best.points) : '—'} hint={best?.seasonName ?? 'sem registros'} icon={<i className="fa-solid fa-trophy" />} />
+        <StatCard label="Média por temporada" value={formatPoints(average)} hint={`${ordered.length} temporadas`} icon={<i className="fa-solid fa-chart-column" />} />
         <StatCard
           label="Evolução total"
           value={<DeltaBadge delta={totalDelta} />}
-          hint={first && last ? `${first.seasonName} → ${last.seasonName}` : 'sem base de comparação'}
-          icon="📈"
+          hint={first && last ? `${first.seasonName} – ${last.seasonName}` : 'sem base de comparação'}
+          icon={<i className="fa-solid fa-arrow-trend-up" />}
         />
       </section>
 
@@ -138,7 +138,7 @@ export function MemberDetailPage() {
         <div className="card">
           {ordered.length === 0 ? (
             <div className="state-box state-empty">
-              <span className="state-icon" aria-hidden="true">📋</span>
+              <span className="state-icon" aria-hidden="true"><i className="fa-solid fa-clipboard-list" /></span>
               <h3>Nenhuma pontuação registrada</h3>
               <p>Este membro ainda não participou de uma temporada pontuada.</p>
             </div>

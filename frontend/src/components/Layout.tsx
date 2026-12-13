@@ -30,8 +30,8 @@ export function Layout() {
       <header className="site-header">
         <div className="container header-inner">
           <NavLink to="/" className="brand" aria-label="Liga dos Clubes — página inicial">
-            <span className="brand-mark" aria-hidden="true">
-              ⚔️
+            <span className="brand-mark">
+              <img src="/xforce-logo.png" alt="" className="brand-logo" />
             </span>
             <span className="brand-text">
               <strong>Liga dos Clubes</strong>
@@ -55,7 +55,7 @@ export function Layout() {
               to="/admin"
               className={({ isActive }) => `nav-link nav-admin${isActive ? ' active' : ''}`}
             >
-              <span aria-hidden="true">🔐</span> Painel admin
+              <i className="fa-solid fa-lock" aria-hidden="true" /> Painel admin
             </NavLink>
           </nav>
         </div>

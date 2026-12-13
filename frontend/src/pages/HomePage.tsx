@@ -184,14 +184,14 @@ export function HomePage() {
       </section>
 
       <section className="stat-grid" aria-label="Resumo geral">
-        <StatCard label="Membros" value={formatPoints(members.length)} hint="cadastrados" icon="👥" />
-        <StatCard label="Clubes" value={formatPoints(clubs.length)} hint="na liga" icon="🛡️" />
-        <StatCard label="Temporadas" value={formatPoints(seasons.length)} hint="sequenciais" icon="📅" />
+        <StatCard label="Membros" value={formatPoints(members.length)} hint="cadastrados" icon={<i className="fa-solid fa-users" />} />
+        <StatCard label="Clubes" value={formatPoints(clubs.length)} hint="na liga" icon={<i className="fa-solid fa-shield-halved" />} />
+        <StatCard label="Temporadas" value={formatPoints(seasons.length)} hint="sequenciais" icon={<i className="fa-solid fa-calendar-days" />} />
         <StatCard
           label="Pontos acumulados"
           value={formatPoints(totalPoints)}
           hint="todas as temporadas"
-          icon="⚡"
+          icon={<i className="fa-solid fa-bolt" />}
         />
       </section>
 
@@ -218,7 +218,7 @@ export function HomePage() {
             />
           ) : (
             <div className="state-box state-empty">
-              <span className="state-icon" aria-hidden="true">🏆</span>
+              <span className="state-icon" aria-hidden="true"><i className="fa-solid fa-trophy" /></span>
               <h3>Nenhuma temporada cadastrada</h3>
               <p>Crie a primeira temporada para começar a registrar pontuações.</p>
               <Link className="btn btn-primary btn-sm" to="/admin">
@@ -242,7 +242,7 @@ export function HomePage() {
               </p>
             </div>
             <Link className="text-link" to="/temporadas">
-              Detalhes →
+              Detalhes <i className="fa-solid fa-arrow-right" aria-hidden="true" />
             </Link>
           </div>
 
@@ -267,7 +267,7 @@ export function HomePage() {
               </p>
             </div>
             <Link className="text-link" to="/clubes">
-              Ver clubes →
+              Ver clubes <i className="fa-solid fa-arrow-right" aria-hidden="true" />
             </Link>
           </div>
 
