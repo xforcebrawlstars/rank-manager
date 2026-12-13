@@ -8,6 +8,7 @@ import type {
   TierDistributionDto
 } from '../api/types'
 import { PageHeader } from '../components/PageHeader'
+import { CopyRankingButton } from '../components/CopyRankingButton'
 import { ClubRankingTable, EvolutionTable, SeasonRankingTable, TierGrid } from '../components/RankingTables'
 import { SeasonPicker } from '../components/SeasonPicker'
 import { StatCard } from '../components/StatCard'
@@ -137,7 +138,10 @@ export function SeasonsPage() {
                     <span className="eyebrow">Classificação</span>
                     <h2>Ranking geral da temporada</h2>
                   </div>
-                  <span className="muted">{detail.ranking.ranking.length} posições</span>
+                  <div className="ranking-actions">
+                    <span className="muted">{detail.ranking.ranking.length} posições</span>
+                    <CopyRankingButton entries={detail.ranking.ranking} />
+                  </div>
                 </div>
                 <div className="card">
                   <SeasonRankingTable entries={detail.ranking.ranking} />

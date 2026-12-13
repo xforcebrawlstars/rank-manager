@@ -376,6 +376,30 @@ h3 {
   color: var(--muted);
 }
 
+.ranking-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.copy-ranking .fa-solid {
+  margin-right: 0.35rem;
+  font-size: 0.82rem;
+}
+
+.copy-ranking.copied {
+  border-color: rgba(52, 211, 153, 0.42);
+  background: rgba(52, 211, 153, 0.12);
+  color: #6ee7b7;
+}
+
+.copy-ranking.error {
+  border-color: rgba(251, 113, 133, 0.42);
+  background: rgba(251, 113, 133, 0.1);
+  color: #fda4af;
+}
+
 .split-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
