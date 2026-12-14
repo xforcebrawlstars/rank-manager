@@ -16,6 +16,7 @@ import { StatCard } from '../components/StatCard'
 import { EmptyState, ErrorState, LoadingState } from '../components/States'
 import { useApi } from '../hooks/useApi'
 import { formatPoints } from '../lib/format'
+import { getSeasonRankingStats } from '../lib/seasonRanking'
 
 interface SeasonDetail {
   ranking: SeasonRankingDto
@@ -51,6 +52,7 @@ export function SeasonsPage() {
   }, [selectedId])
 
   const detail = detailState.data
+  const summary = getSeasonRankingStats(detail?.ranking)
 
   function selectSeason(seasonId: string | null) {
     if (!seasonId) {
@@ -105,30 +107,30 @@ export function SeasonsPage() {
                   <span className="eyebrow">Temporada {detail.ranking.season.number}</span>
                   <h2>{detail.ranking.season.name}</h2>
                   <p className="section-subtitle">
-                    {detail.ranking.totalMembers > 0
-                      ? `${detail.ranking.totalMembers} membros pontuados · ${formatPoints(detail.ranking.totalPoints)} pontos distribuídos`
+                    {summary.totalMembers > 0
+                      ? `${summary.totalMembers} membros pontuados · ${formatPoints(summary.totalPoints)} pontos distribuídos`
                       : 'Temporada aberta, ainda sem pontuações.'}
                   </p>
                 </div>
                 <div className="season-banner-stats">
                   <StatCard
                     label="Pontos"
-                    value={formatPoints(detail.ranking.totalPoints)}
+                    value={formatPoints(summary.totalPoints)}
                     hint="na temporada"
                   />
                   <StatCard
                     label="Membros"
-                    value={formatPoints(detail.ranking.totalMembers)}
+                    value={formatPoints(summary.totalMembers)}
                     hint="pontuados"
                   />
                   <StatCard
                     label="Média geral"
-                    value={formatPoints(detail.ranking.averagePoints)}
+                    value={formatPoints(summary.averagePoints)}
                     hint="por membro"
                   />
                   <StatCard
                     label="Patente geral"
-                    value={<PatenteBadge patente={detail.ranking.averagePatente} small />}
+                    value={<PatenteBadge patente={summary.rankName} small />}
                     hint="pela média da temporada"
                   />
                 </div>

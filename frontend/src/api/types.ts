@@ -83,7 +83,9 @@ export interface SeasonRankingDto {
   totalMembers: number
   totalPoints: number
   averagePoints: number
-  averagePatente: string
+  averageRankName: string
+  /** Compatibilidade defensiva com respostas antigas da API. */
+  averagePatente?: string
 }
 
 export interface OverallRankingEntryDto {

@@ -20,7 +20,7 @@ public record SeasonRankingDto(
     int TotalMembers,
     long TotalPoints,
     int AveragePoints,
-    string AveragePatente);
+    string AverageRankName);
 
 public record OverallRankingEntryDto(
     int Position,
