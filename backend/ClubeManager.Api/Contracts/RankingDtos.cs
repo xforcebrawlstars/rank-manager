@@ -41,9 +41,9 @@ public record ClubRankingEntryDto(
     Guid ClubId,
     string ClubName,
     long TotalPoints,
-    int ScoredMembers,
+    int ScoredMembersCount,
     int AveragePoints,
-    string Patente);
+    string RankName);
 
 public record ClubRankingDto(
     Guid? SeasonId,
@@ -52,7 +52,7 @@ public record ClubRankingDto(
     long TotalPoints,
     int TotalMembers,
     int AveragePoints,
-    string AveragePatente);
+    string AverageRankName);
 
 public record EvolutionEntryDto(
     int Position,

@@ -9,6 +9,7 @@ import { SeasonPicker } from '../components/SeasonPicker'
 import { StatCard } from '../components/StatCard'
 import { ErrorState, LoadingState } from '../components/States'
 import { useApi } from '../hooks/useApi'
+import { getClubRankingSummary } from '../lib/clubRanking'
 import { formatPoints } from '../lib/format'
 
 interface DirectoryData {
@@ -57,6 +58,8 @@ export function ClubsPage() {
   const selectedSeason = seasons.find(season => season.id === selectedSeasonId) ?? null
   const totals = ranking?.totalPoints ?? clubs.reduce((sum, club) => sum + club.totalPoints, 0)
   const leader = ranking?.ranking[0] ?? null
+  const rankingEntries = ranking?.ranking ?? []
+  const overall = getClubRankingSummary(ranking, rankingEntries)
 
   return (
     <div className="container page">
@@ -107,8 +110,44 @@ export function ClubsPage() {
         includeAll
       />
 
+      <div className="ranking-summary" aria-label="Resumo geral da pontuação dos clubes">
+        <div className="ranking-summary-item">
+          <span className="ranking-summary-icon" aria-hidden="true">
+            <i className="fa-solid fa-chart-simple" />
+          </span>
+          <div>
+            <span className="eyebrow">Média geral</span>
+            <strong>
+              {formatPoints(overall.averagePoints)} <small>pts/membro</small>
+            </strong>
+          </div>
+        </div>
+
+        <div className="ranking-summary-item">
+          <span className="ranking-summary-icon" aria-hidden="true">
+            <i className="fa-solid fa-medal" />
+          </span>
+          <div>
+            <span className="eyebrow">Patente geral</span>
+            <PatenteBadge patente={overall.rankName} />
+          </div>
+        </div>
+
+        <div className="ranking-summary-item">
+          <span className="ranking-summary-icon" aria-hidden="true">
+            <i className="fa-solid fa-users" />
+          </span>
+          <div>
+            <span className="eyebrow">Membros pontuados</span>
+            <strong>
+              {formatPoints(overall.members)} <small>soma por clube</small>
+            </strong>
+          </div>
+        </div>
+      </div>
+
       <div className="card">
-        <ClubRankingTable entries={ranking?.ranking ?? []} />
+        <ClubRankingTable entries={rankingEntries} />
       </div>
 
       <section className="section">

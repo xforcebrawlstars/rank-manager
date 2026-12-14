@@ -400,6 +400,64 @@ h3 {
   color: #fda4af;
 }
 
+.ranking-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 26px;
+  margin: 4px 0 16px;
+  padding: 14px 18px;
+  border: 1px solid rgba(139, 92, 246, 0.22);
+  border-radius: 15px;
+  background:
+    radial-gradient(360px 120px at 0% 0%, rgba(139, 92, 246, 0.16), transparent 70%),
+    rgba(255, 255, 255, 0.025);
+}
+
+.ranking-summary-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ranking-summary-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  border-radius: 10px;
+  background: rgba(139, 92, 246, 0.14);
+  color: var(--primary-soft);
+  font-size: 0.9rem;
+}
+
+.ranking-summary-item .eyebrow {
+  display: block;
+  margin: 0;
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+}
+
+.ranking-summary-item strong {
+  display: block;
+  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+}
+
+.ranking-summary-item strong small {
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+
+.ranking-summary-item .tier-badge {
+  margin-top: 1px;
+}
+
 .split-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);

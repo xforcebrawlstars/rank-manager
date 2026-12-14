@@ -7,6 +7,7 @@ import type {
   TierCountDto
 } from '../api/types'
 import { formatPoints } from '../lib/format'
+import { getClubRankingStats } from '../lib/clubRanking'
 import { Avatar, DeltaBadge, PatenteBadge, PositionBadge } from './Badges'
 import { EmptyState } from './States'
 
@@ -218,7 +219,7 @@ export function ClubRankingTable({ entries }: { entries: ClubRankingEntryDto[] }
     return <EmptyState title="Nenhum clube cadastrado" description="Cadastre clubes no painel administrativo." />
   }
 
-  const top = Math.max(...entries.map(entry => entry.totalPoints), 1)
+  const top = Math.max(...entries.map(entry => getClubRankingStats(entry).totalPoints), 1)
 
   return (
     <div className="table-wrap">
@@ -240,28 +241,32 @@ export function ClubRankingTable({ entries }: { entries: ClubRankingEntryDto[] }
           </tr>
         </thead>
         <tbody>
-          {entries.map(entry => (
-            <tr key={entry.clubId}>
-              <td>
-                <PositionBadge position={entry.position} />
-              </td>
-              <td>
-                <strong>{entry.clubName}</strong>
-                <div className="bar-track" aria-hidden="true">
-                  <span
-                    className="bar-fill"
-                    style={{ width: `${Math.max(2, (entry.totalPoints / top) * 100)}%` }}
-                  />
-                </div>
-              </td>
-              <td className="num">{entry.scoredMembers}</td>
-              <td className="num strong">{formatPoints(entry.totalPoints)}</td>
-              <td className="num">{formatPoints(entry.averagePoints)}</td>
-              <td>
-                <PatenteBadge patente={entry.patente} small />
-              </td>
-            </tr>
-          ))}
+          {entries.map(entry => {
+            const stats = getClubRankingStats(entry)
+
+            return (
+              <tr key={entry.clubId}>
+                <td>
+                  <PositionBadge position={entry.position} />
+                </td>
+                <td>
+                  <strong>{entry.clubName}</strong>
+                  <div className="bar-track" aria-hidden="true">
+                    <span
+                      className="bar-fill"
+                      style={{ width: `${Math.max(2, (stats.totalPoints / top) * 100)}%` }}
+                    />
+                  </div>
+                </td>
+                <td className="num">{stats.members}</td>
+                <td className="num strong">{formatPoints(stats.totalPoints)}</td>
+                <td className="num">{formatPoints(stats.averagePoints)}</td>
+                <td>
+                  <PatenteBadge patente={stats.rankName} small />
+                </td>
+              </tr>
+            )
+          })}
         </tbody>
       </table>
     </div>

@@ -202,7 +202,7 @@ public class RankingService(AppDbContext db)
             .Select((x, index) => x with { Position = index + 1 })
             .ToList();
 
-        var totalMembers = scores.Select(s => s.MemberId).Distinct().Count();
+        var totalMembers = ranking.Sum(x => x.ScoredMembersCount);
         var seasonTotalPoints = scores.Sum(s => (long)s.Points);
         var seasonAveragePoints = CalculateAverage(seasonTotalPoints, totalMembers);
 

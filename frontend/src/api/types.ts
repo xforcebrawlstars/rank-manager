@@ -106,9 +106,12 @@ export interface ClubRankingEntryDto {
   clubId: string
   clubName: string
   totalPoints: number
-  scoredMembers: number
+  scoredMembersCount: number
   averagePoints: number
-  patente: string
+  rankName: string
+  /** Compatibilidade defensiva com respostas antigas da API. */
+  scoredMembers?: number
+  patente?: string
 }
 
 export interface ClubRankingDto {
@@ -118,7 +121,9 @@ export interface ClubRankingDto {
   totalPoints: number
   totalMembers: number
   averagePoints: number
-  averagePatente: string
+  averageRankName: string
+  /** Compatibilidade defensiva com respostas antigas da API. */
+  averagePatente?: string
 }
 
 export interface EvolutionEntryDto {
