@@ -82,6 +82,8 @@ export interface SeasonRankingDto {
   ranking: SeasonRankingEntryDto[]
   totalMembers: number
   totalPoints: number
+  averagePoints: number
+  averagePatente: string
 }
 
 export interface OverallRankingEntryDto {
@@ -105,6 +107,8 @@ export interface ClubRankingEntryDto {
   clubName: string
   totalPoints: number
   scoredMembers: number
+  averagePoints: number
+  patente: string
 }
 
 export interface ClubRankingDto {
@@ -112,6 +116,9 @@ export interface ClubRankingDto {
   season: SeasonDto | null
   ranking: ClubRankingEntryDto[]
   totalPoints: number
+  totalMembers: number
+  averagePoints: number
+  averagePatente: string
 }
 
 export interface EvolutionEntryDto {

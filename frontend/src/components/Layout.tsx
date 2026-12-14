@@ -50,13 +50,6 @@ export function Layout() {
                 {item.label}
               </NavLink>
             ))}
-
-            <NavLink
-              to="/admin"
-              className={({ isActive }) => `nav-link nav-admin${isActive ? ' active' : ''}`}
-            >
-              <i className="fa-solid fa-lock" aria-hidden="true" /> Painel admin
-            </NavLink>
           </nav>
         </div>
       </header>
@@ -76,5 +69,6 @@ export function Layout() {
         </div>
       </footer>
     </div>
+    
   )
 }

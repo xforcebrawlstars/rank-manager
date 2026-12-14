@@ -80,11 +80,16 @@ public class RankingService(AppDbContext db)
                 hasPrevious ? RankCalculator.GetTierChange(previousPoints, score.Points) : null);
         }).ToList();
 
+        var totalPoints = scores.Sum(s => (long)s.Points);
+        var averagePoints = CalculateAverage(totalPoints, scores.Count);
+
         return new SeasonRankingDto(
             new SeasonDto(season.Id, season.Number, season.Name, season.CreatedAt, scores.Count),
             ranking,
             scores.Count,
-            scores.Sum(s => (long)s.Points));
+            totalPoints,
+            averagePoints,
+            RankCalculator.GetName(averagePoints));
     }
 
     /// <summary>Ranking acumulado: soma de todas as pontuações de cada membro.</summary>
@@ -145,7 +150,14 @@ public class RankingService(AppDbContext db)
             var season = await db.Seasons.AsNoTracking().FirstOrDefaultAsync(s => s.Id == seasonId, ct);
             if (season is null)
             {
-                return new ClubRankingDto(seasonId, null, Array.Empty<ClubRankingEntryDto>(), 0);
+                return new ClubRankingDto(
+                    seasonId,
+                    null,
+                    Array.Empty<ClubRankingEntryDto>(),
+                    0,
+                    0,
+                    0,
+                    RankCalculator.GetName(0));
             }
 
             var count = await db.Scores.AsNoTracking().CountAsync(s => s.SeasonId == seasonId, ct);
@@ -173,14 +185,35 @@ public class RankingService(AppDbContext db)
             .Select(club =>
             {
                 grouped.TryGetValue(club.Id, out var stats);
-                return new ClubRankingEntryDto(0, club.Id, club.Name, stats?.Total ?? 0, stats?.Members ?? 0);
+                var totalPoints = stats?.Total ?? 0;
+                var memberCount = stats?.Members ?? 0;
+                var averagePoints = CalculateAverage(totalPoints, memberCount);
+                return new ClubRankingEntryDto(
+                    0,
+                    club.Id,
+                    club.Name,
+                    totalPoints,
+                    memberCount,
+                    averagePoints,
+                    RankCalculator.GetName(averagePoints));
             })
             .OrderByDescending(x => x.TotalPoints)
             .ThenBy(x => x.ClubName, StringComparer.OrdinalIgnoreCase)
             .Select((x, index) => x with { Position = index + 1 })
             .ToList();
 
-        return new ClubRankingDto(seasonId, seasonDto, ranking, ranking.Sum(x => x.TotalPoints));
+        var totalMembers = scores.Select(s => s.MemberId).Distinct().Count();
+        var seasonTotalPoints = scores.Sum(s => (long)s.Points);
+        var seasonAveragePoints = CalculateAverage(seasonTotalPoints, totalMembers);
+
+        return new ClubRankingDto(
+            seasonId,
+            seasonDto,
+            ranking,
+            seasonTotalPoints,
+            totalMembers,
+            seasonAveragePoints,
+            RankCalculator.GetName(seasonAveragePoints));
     }
 
     /// <summary>Maior evolução: diferença de pontos em relação à temporada imediatamente anterior.</summary>
@@ -290,4 +323,8 @@ public class RankingService(AppDbContext db)
             new SeasonDto(season.Id, season.Number, season.Name, season.CreatedAt, points.Count),
             tiers);
     }
+
+    /// <summary>Média inteira de pontos por membro; soma zero ou nenhum membro resulta em 0.</summary>
+    private static int CalculateAverage(long totalPoints, int members) =>
+        members <= 0 ? 0 : (int)Math.Round((double)totalPoints / members, MidpointRounding.AwayFromZero);
 }

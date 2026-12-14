@@ -233,6 +233,10 @@ export function ClubRankingTable({ entries }: { entries: ClubRankingEntryDto[] }
             <th scope="col" className="num">
               Pontos
             </th>
+            <th scope="col" className="num">
+              Média
+            </th>
+            <th scope="col">Patente</th>
           </tr>
         </thead>
         <tbody>
@@ -252,6 +256,10 @@ export function ClubRankingTable({ entries }: { entries: ClubRankingEntryDto[] }
               </td>
               <td className="num">{entry.scoredMembers}</td>
               <td className="num strong">{formatPoints(entry.totalPoints)}</td>
+              <td className="num">{formatPoints(entry.averagePoints)}</td>
+              <td>
+                <PatenteBadge patente={entry.patente} small />
+              </td>
             </tr>
           ))}
         </tbody>

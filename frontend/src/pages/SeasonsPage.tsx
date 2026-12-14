@@ -8,6 +8,7 @@ import type {
   TierDistributionDto
 } from '../api/types'
 import { PageHeader } from '../components/PageHeader'
+import { PatenteBadge } from '../components/Badges'
 import { CopyRankingButton } from '../components/CopyRankingButton'
 import { ClubRankingTable, EvolutionTable, SeasonRankingTable, TierGrid } from '../components/RankingTables'
 import { SeasonPicker } from '../components/SeasonPicker'
@@ -121,13 +122,14 @@ export function SeasonsPage() {
                     hint="pontuados"
                   />
                   <StatCard
-                    label="Média"
-                    value={formatPoints(
-                      detail.ranking.totalMembers > 0
-                        ? Math.round(detail.ranking.totalPoints / detail.ranking.totalMembers)
-                        : 0
-                    )}
+                    label="Média geral"
+                    value={formatPoints(detail.ranking.averagePoints)}
                     hint="por membro"
+                  />
+                  <StatCard
+                    label="Patente geral"
+                    value={<PatenteBadge patente={detail.ranking.averagePatente} small />}
+                    hint="pela média da temporada"
                   />
                 </div>
               </section>

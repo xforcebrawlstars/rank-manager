@@ -18,7 +18,9 @@ public record SeasonRankingDto(
     SeasonDto Season,
     IReadOnlyList<SeasonRankingEntryDto> Ranking,
     int TotalMembers,
-    long TotalPoints);
+    long TotalPoints,
+    int AveragePoints,
+    string AveragePatente);
 
 public record OverallRankingEntryDto(
     int Position,
@@ -39,13 +41,18 @@ public record ClubRankingEntryDto(
     Guid ClubId,
     string ClubName,
     long TotalPoints,
-    int ScoredMembers);
+    int ScoredMembers,
+    int AveragePoints,
+    string Patente);
 
 public record ClubRankingDto(
     Guid? SeasonId,
     SeasonDto? Season,
     IReadOnlyList<ClubRankingEntryDto> Ranking,
-    long TotalPoints);
+    long TotalPoints,
+    int TotalMembers,
+    int AveragePoints,
+    string AveragePatente);
 
 public record EvolutionEntryDto(
     int Position,
