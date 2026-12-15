@@ -173,12 +173,15 @@ public class RankingService(AppDbContext db)
             .Select(s => new { s.ClubId, s.MemberId, s.Points })
             .ToListAsync(ct);
 
+        // Cada linha de Score é uma participação pontuada. No Acumulado, somar as
+        // participações de todas as temporadas evita dividir pontos de várias
+        // temporadas pela quantidade de membros únicos.
         var grouped = scores.GroupBy(s => s.ClubId).ToDictionary(
             g => g.Key,
             g => new
             {
                 Total = g.Sum(x => (long)x.Points),
-                Members = g.Select(x => x.MemberId).Distinct().Count()
+                Participations = g.Count()
             });
 
         var ranking = clubs
@@ -186,14 +189,14 @@ public class RankingService(AppDbContext db)
             {
                 grouped.TryGetValue(club.Id, out var stats);
                 var totalPoints = stats?.Total ?? 0;
-                var memberCount = stats?.Members ?? 0;
-                var averagePoints = CalculateAverage(totalPoints, memberCount);
+                var participations = stats?.Participations ?? 0;
+                var averagePoints = CalculateAverage(totalPoints, participations);
                 return new ClubRankingEntryDto(
                     0,
                     club.Id,
                     club.Name,
                     totalPoints,
-                    memberCount,
+                    participations,
                     averagePoints,
                     RankCalculator.GetName(averagePoints));
             })
@@ -202,16 +205,16 @@ public class RankingService(AppDbContext db)
             .Select((x, index) => x with { Position = index + 1 })
             .ToList();
 
-        var totalMembers = ranking.Sum(x => x.ScoredMembersCount);
+        var totalParticipations = ranking.Sum(x => x.ScoredParticipations);
         var seasonTotalPoints = scores.Sum(s => (long)s.Points);
-        var seasonAveragePoints = CalculateAverage(seasonTotalPoints, totalMembers);
+        var seasonAveragePoints = CalculateAverage(seasonTotalPoints, totalParticipations);
 
         return new ClubRankingDto(
             seasonId,
             seasonDto,
             ranking,
             seasonTotalPoints,
-            totalMembers,
+            totalParticipations,
             seasonAveragePoints,
             RankCalculator.GetName(seasonAveragePoints));
     }

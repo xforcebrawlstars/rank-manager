@@ -460,7 +460,7 @@ h3 {
 
 .split-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  grid-template-columns: repeat(auto-fit, minmax(620px, 1fr));
   gap: 18px;
   margin-top: 38px;
 }
@@ -808,13 +808,16 @@ h3 {
 
 .table-wrap {
   width: 100%;
+  max-width: 100%;
   overflow-x: auto;
 }
 
 .data-table {
   width: 100%;
-  min-width: 680px;
+  max-width: 100%;
+  min-width: 0;
   border-collapse: collapse;
+  table-layout: auto;
 }
 
 .data-table th {
@@ -852,6 +855,49 @@ h3 {
 .num {
   text-align: right;
   font-variant-numeric: tabular-nums;
+}
+
+/* Desktop: tabelas ocupam a largura do card, com colunas e valores legíveis. */
+@media (min-width: 1025px) {
+  .data-table th,
+  .data-table td {
+    padding-inline: 14px;
+  }
+
+  .data-table td.cell-primary strong,
+  .data-table td.muted,
+  .data-table td.num,
+  .data-table td .tier-badge {
+    white-space: nowrap;
+  }
+
+  .split-grid .card-padded {
+    padding: 20px;
+  }
+
+  .split-grid .data-table th,
+  .split-grid .data-table td {
+    padding-inline: 10px;
+  }
+
+  .split-grid .data-table th {
+    font-size: 0.62rem;
+    letter-spacing: 0.05em;
+  }
+
+  .split-grid .data-table td {
+    font-size: 0.88rem;
+  }
+
+  .split-grid .member-cell {
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .split-grid .avatar {
+    width: 29px;
+    height: 29px;
+  }
 }
 
 .member-cell {

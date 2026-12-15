@@ -113,7 +113,8 @@ export function ClubsPage() {
           <div>
             <span className="eyebrow">Média geral</span>
             <strong>
-              {formatPoints(overall.averagePoints)} <small>pts/membro</small>
+              {formatPoints(overall.averagePoints)}{' '}
+              <small>{selectedSeasonId ? 'pts/membro' : 'pts/participação'}</small>
             </strong>
           </div>
         </div>
@@ -133,16 +134,19 @@ export function ClubsPage() {
             <i className="fa-solid fa-users" />
           </span>
           <div>
-            <span className="eyebrow">Membros pontuados</span>
+            <span className="eyebrow">
+              {selectedSeasonId ? 'Membros pontuados' : 'Participações pontuadas'}
+            </span>
             <strong>
-              {formatPoints(overall.members)} <small>soma por clube</small>
+              {formatPoints(overall.participations)}{' '}
+              <small>{selectedSeasonId ? 'na temporada' : 'soma das temporadas'}</small>
             </strong>
           </div>
         </div>
       </div>
 
       <div className="card">
-        <ClubRankingTable entries={rankingEntries} />
+        <ClubRankingTable entries={rankingEntries} accumulated={!selectedSeasonId} />
       </div>
 
       <section className="section">

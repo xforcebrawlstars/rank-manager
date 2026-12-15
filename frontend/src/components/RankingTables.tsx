@@ -214,12 +214,20 @@ export function OverallRankingTable({
   )
 }
 
-export function ClubRankingTable({ entries }: { entries: ClubRankingEntryDto[] }) {
+export function ClubRankingTable({
+  entries,
+  accumulated = false
+}: {
+  entries: ClubRankingEntryDto[]
+  /** No acumulado a contagem representa participações somadas, não membros únicos. */
+  accumulated?: boolean
+}) {
   if (entries.length === 0) {
     return <EmptyState title="Nenhum clube cadastrado" description="Cadastre clubes no painel administrativo." />
   }
 
   const top = Math.max(...entries.map(entry => getClubRankingStats(entry).totalPoints), 1)
+  const countLabel = accumulated ? 'Participações' : 'Membros pontuados'
 
   return (
     <div className="table-wrap">
@@ -229,7 +237,7 @@ export function ClubRankingTable({ entries }: { entries: ClubRankingEntryDto[] }
             <th scope="col">#</th>
             <th scope="col">Clube</th>
             <th scope="col" className="num">
-              Membros pontuados
+              {countLabel}
             </th>
             <th scope="col" className="num">
               Pontos
@@ -258,7 +266,7 @@ export function ClubRankingTable({ entries }: { entries: ClubRankingEntryDto[] }
                     />
                   </div>
                 </td>
-                <td className="num" data-label="Membros pontuados">{stats.members}</td>
+                <td className="num" data-label={countLabel}>{stats.participations}</td>
                 <td className="num strong" data-label="Pontos">{formatPoints(stats.totalPoints)}</td>
                 <td className="num" data-label="Média">{formatPoints(stats.averagePoints)}</td>
                 <td data-label="Patente">

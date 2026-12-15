@@ -108,10 +108,12 @@ export interface ClubRankingEntryDto {
   clubId: string
   clubName: string
   totalPoints: number
-  scoredMembersCount: number
+  /** Participações pontuadas: membros na temporada ou lançamentos somados no acumulado. */
+  scoredParticipations: number
   averagePoints: number
   rankName: string
   /** Compatibilidade defensiva com respostas antigas da API. */
+  scoredMembersCount?: number
   scoredMembers?: number
   patente?: string
 }
@@ -121,10 +123,12 @@ export interface ClubRankingDto {
   season: SeasonDto | null
   ranking: ClubRankingEntryDto[]
   totalPoints: number
-  totalMembers: number
+  /** Total de participações pontuadas consideradas no cálculo da média. */
+  totalParticipations: number
   averagePoints: number
   averageRankName: string
   /** Compatibilidade defensiva com respostas antigas da API. */
+  totalMembers?: number
   averagePatente?: string
 }
 

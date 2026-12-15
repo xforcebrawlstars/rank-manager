@@ -41,7 +41,7 @@ public record ClubRankingEntryDto(
     Guid ClubId,
     string ClubName,
     long TotalPoints,
-    int ScoredMembersCount,
+    int ScoredParticipations,
     int AveragePoints,
     string RankName);
 
@@ -50,7 +50,7 @@ public record ClubRankingDto(
     SeasonDto? Season,
     IReadOnlyList<ClubRankingEntryDto> Ranking,
     long TotalPoints,
-    int TotalMembers,
+    int TotalParticipations,
     int AveragePoints,
     string AverageRankName);
 
