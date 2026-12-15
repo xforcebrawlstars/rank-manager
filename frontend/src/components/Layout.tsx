@@ -69,6 +69,7 @@ export function Layout() {
         </div>
       </footer>
     </div>
-    
+
+
   )
 }

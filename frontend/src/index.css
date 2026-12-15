@@ -1782,7 +1782,36 @@ code {
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 768px) {
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  #root,
+  .app-shell,
+  .site-header,
+  .site-footer,
+  .container,
+  .page {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .card,
+  .hero,
+  .season-banner,
+  .profile-banner,
+  .ranking-summary,
+  .filter-bar,
+  .score-toolbar,
+  .inline-form,
+  .state-box {
+    max-width: 100%;
+    min-width: 0;
+  }
+
   .container {
     padding-inline: 17px;
   }
