@@ -140,7 +140,7 @@ export function AdminClubs({ token }: { token: string }) {
             <tbody>
               {clubs.map(club => (
                 <tr key={club.id}>
-                  <td>
+                  <td className="cell-primary" data-label="">
                     {editingId === club.id ? (
                       <input
                         className="inline-input"
@@ -153,9 +153,9 @@ export function AdminClubs({ token }: { token: string }) {
                       <strong>{club.name}</strong>
                     )}
                   </td>
-                  <td className="num">{club.memberCount}</td>
-                  <td className="num">{formatPoints(club.totalPoints)}</td>
-                  <td>
+                  <td className="num" data-label="Membros atuais">{club.memberCount}</td>
+                  <td className="num" data-label="Pontos">{formatPoints(club.totalPoints)}</td>
+                  <td className="cell-actions" data-label="">
                     <div className="row-actions">
                       {editingId === club.id ? (
                         <>

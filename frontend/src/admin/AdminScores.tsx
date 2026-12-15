@@ -6,6 +6,11 @@ import { Alert, EmptyState, ErrorState, LoadingState } from '../components/State
 import { formatPoints, normalizeText } from '../lib/format'
 import { patenteFor } from '../lib/patente'
 
+interface ScoreDraft {
+  points: string
+  clubId: string
+}
+
 export function AdminScores({
   token,
   onGoToSeasons
@@ -22,7 +27,9 @@ export function AdminScores({
   const [loadingScores, setLoadingScores] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [search, setSearch] = useState('')
+  const [clubFilter, setClubFilter] = useState('')
   const [onlyPending, setOnlyPending] = useState(false)
+  const [drafts, setDrafts] = useState<Record<string, ScoreDraft>>({})
   const [scoresVersion, setScoresVersion] = useState(0)
 
   useEffect(() => {
@@ -76,7 +83,10 @@ export function AdminScores({
 
     let active = true
     setLoadingScores(true)
-    if (seasonChanged) setScores([])
+    if (seasonChanged) {
+      setScores([])
+      setDrafts({})
+    }
 
     api.scores
       .bySeason(seasonId)
@@ -106,10 +116,11 @@ export function AdminScores({
     const term = normalizeText(search.trim())
 
     return members
+      .filter(member => (clubFilter ? member.currentClubId === clubFilter : true))
       .filter(member => (term ? normalizeText(member.name).includes(term) : true))
       .filter(member => (onlyPending ? !scoreMap.has(member.id) : true))
       .sort((left, right) => left.name.localeCompare(right.name, 'pt-BR'))
-  }, [members, search, onlyPending, scoreMap])
+  }, [members, search, clubFilter, onlyPending, scoreMap])
 
   const selectedSeason = seasons.find(season => season.id === seasonId) ?? null
 
@@ -173,6 +184,18 @@ export function AdminScores({
               </select>
             </label>
 
+            <label className="select-field">
+              <span>Clube</span>
+              <select value={clubFilter} onChange={event => setClubFilter(event.target.value)}>
+                <option value="">Todos os clubes</option>
+                {clubs.map(club => (
+                  <option key={club.id} value={club.id}>
+                    {club.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+
             <label className="search-field">
               <span className="sr-only">Buscar membro</span>
               <span className="search-icon" aria-hidden="true"><i className="fa-solid fa-magnifying-glass" /></span>
@@ -210,7 +233,7 @@ export function AdminScores({
           ) : filteredMembers.length === 0 ? (
             <EmptyState
               title="Nenhum membro encontrado"
-              description="Ajuste a busca ou desmarque o filtro de pendentes."
+              description="Ajuste a busca, o clube ou desmarque o filtro de pendentes."
             />
           ) : (
             <>
@@ -240,6 +263,18 @@ export function AdminScores({
                           clubs={clubs}
                           seasonId={seasonId}
                           token={token}
+                          draft={drafts[member.id]}
+                          onDraftChange={draft =>
+                            setDrafts(current => ({ ...current, [member.id]: draft }))
+                          }
+                          onDraftClear={() =>
+                            setDrafts(current => {
+                              if (!(member.id in current)) return current
+                              const next = { ...current }
+                              delete next[member.id]
+                              return next
+                            })
+                          }
                           onChanged={() => setScoresVersion(version => version + 1)}
                         />
                       ))}
@@ -266,6 +301,9 @@ function ScoreRow({
   clubs,
   seasonId,
   token,
+  draft,
+  onDraftChange,
+  onDraftClear,
   onChanged
 }: {
   member: MemberDto
@@ -273,17 +311,22 @@ function ScoreRow({
   clubs: ClubDto[]
   seasonId: string
   token: string
+  draft?: ScoreDraft
+  onDraftChange: (draft: ScoreDraft) => void
+  onDraftClear: () => void
   onChanged: () => void
 }) {
-  const [points, setPoints] = useState(score ? String(score.points) : '')
-  const [clubId, setClubId] = useState(score?.clubId ?? member.currentClubId)
+  const [points, setPoints] = useState(draft?.points ?? (score ? String(score.points) : ''))
+  const [clubId, setClubId] = useState(
+    draft?.clubId ?? score?.clubId ?? member.currentClubId
+  )
   const [busy, setBusy] = useState(false)
   const [feedback, setFeedback] = useState<{ kind: 'success' | 'error'; text: string } | null>(null)
 
   useEffect(() => {
-    setPoints(score ? String(score.points) : '')
-    setClubId(score?.clubId ?? member.currentClubId)
-  }, [score?.id, score?.points, score?.clubId, member.currentClubId])
+    setPoints(draft?.points ?? (score ? String(score.points) : ''))
+    setClubId(draft?.clubId ?? score?.clubId ?? member.currentClubId)
+  }, [draft?.points, draft?.clubId, score?.id, score?.points, score?.clubId, member.currentClubId])
 
   const parsed = points.trim() === '' ? null : Number(points)
   const valid =
@@ -322,6 +365,7 @@ function ScoreRow({
 
     try {
       await api.scores.remove(score.id, token)
+      onDraftClear()
       setFeedback({ kind: 'success', text: 'Removido' })
       onChanged()
     } catch (reason) {
@@ -336,15 +380,19 @@ function ScoreRow({
 
   return (
     <tr>
-      <td>
+      <td className="cell-primary" data-label="">
         <strong>{member.name}</strong>
         <span className="table-sub">Clube atual: {member.currentClubName}</span>
       </td>
-      <td>
+      <td data-label="Clube no lançamento">
         <select
           className="inline-input"
           value={clubId}
-          onChange={event => setClubId(event.target.value)}
+          onChange={event => {
+            const nextClubId = event.target.value
+            setClubId(nextClubId)
+            onDraftChange({ points, clubId: nextClubId })
+          }}
           aria-label={`Clube do lançamento de ${member.name}`}
         >
           {clubs.map(club => (
@@ -354,7 +402,7 @@ function ScoreRow({
           ))}
         </select>
       </td>
-      <td>
+      <td data-label="Pontuação">
         <input
           className={`score-input${feedback?.kind === 'error' ? ' has-error' : ''}`}
           type="number"
@@ -362,19 +410,23 @@ function ScoreRow({
           max={1000000}
           step={1}
           value={points}
-          onChange={event => setPoints(event.target.value)}
+          onChange={event => {
+            const nextPoints = event.target.value
+            setPoints(nextPoints)
+            onDraftChange({ points: nextPoints, clubId })
+          }}
           placeholder="—"
           aria-label={`Pontuação de ${member.name}`}
         />
         {feedback && <span className={`row-status ${feedback.kind}`}>{feedback.text}</span>}
       </td>
-      <td>
+      <td data-label="Patente">
         <PatenteBadge patente={preview ?? score?.patente ?? null} small />
         {preview && (!score || preview !== score.patente) && (
           <span className="delta-caption">prévia</span>
         )}
       </td>
-      <td>
+      <td className="cell-actions" data-label="">
         <div className="row-actions">
           <button
             type="button"

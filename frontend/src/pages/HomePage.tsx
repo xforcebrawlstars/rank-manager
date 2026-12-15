@@ -175,9 +175,6 @@ export function HomePage() {
                   ? 'A temporada existe, mas ainda não recebeu pontuações.'
                   : 'Crie a primeira temporada, cadastre os membros e lance as pontuações no painel administrativo.'}
               </p>
-              <Link className="btn btn-primary btn-sm" to="/admin">
-                Abrir painel admin
-              </Link>
             </div>
           )}
         </div>
@@ -221,9 +218,6 @@ export function HomePage() {
               <span className="state-icon" aria-hidden="true"><i className="fa-solid fa-trophy" /></span>
               <h3>Nenhuma temporada cadastrada</h3>
               <p>Crie a primeira temporada para começar a registrar pontuações.</p>
-              <Link className="btn btn-primary btn-sm" to="/admin">
-                Ir para o painel
-              </Link>
             </div>
           )}
         </div>

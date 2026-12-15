@@ -161,25 +161,25 @@ export function MemberDetailPage() {
 
                     return (
                       <tr key={entry.seasonId}>
-                        <td>
+                        <td className="cell-primary" data-label="">
                           <strong>{entry.seasonName}</strong>
                           <span className="table-sub">T{entry.seasonNumber}</span>
                         </td>
-                        <td>
+                        <td data-label="Clube">
                           <span className="muted">{entry.clubName}</span>
                           {changedClub && <span className="pill">troca de clube</span>}
                         </td>
-                        <td className="num strong">{formatPoints(entry.points)}</td>
-                        <td>
+                        <td className="num strong" data-label="Pontos">{formatPoints(entry.points)}</td>
+                        <td data-label="Patente">
                           <PatenteBadge patente={entry.patente} small />
                         </td>
-                        <td className="num">
+                        <td className="num" data-label="Variação">
                           <DeltaBadge delta={entry.deltaPoints} tierChange={entry.tierChange} />
                           <span className="delta-caption">
                             {entry.deltaPoints === null ? 'Primeira temporada' : entry.pointsTrend}
                           </span>
                         </td>
-                        <td>
+                        <td data-label="Patente anterior">
                           {entry.previousPatente ? (
                             <>
                               <PatenteBadge patente={entry.previousPatente} small />

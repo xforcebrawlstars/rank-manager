@@ -1945,6 +1945,365 @@ code {
   .footer-inner {
     flex-direction: column;
     gap: 4px;
+    font-size: 0.82rem;
+  }
+
+  /* Legibilidade confortável no celular */
+  .page-header h1 {
+    font-size: clamp(1.7rem, 8vw, 2.2rem);
+  }
+
+  .page-description {
+    font-size: 0.95rem;
+  }
+
+  .eyebrow {
+    font-size: 0.72rem;
+  }
+
+  .section-subtitle {
+    font-size: 0.9rem;
+  }
+
+  .section-heading {
+    gap: 10px;
+  }
+
+  .card-heading {
+    flex-wrap: wrap;
+  }
+
+  .stat-label {
+    font-size: 0.78rem;
+  }
+
+  .stat-hint {
+    font-size: 0.74rem;
+  }
+
+  .stat-value {
+    font-size: 1.2rem;
+  }
+
+  .season-banner h2 {
+    font-size: 1.4rem;
+  }
+
+  .season-banner-stats .stat-value {
+    font-size: 1rem;
+  }
+
+  .chip {
+    font-size: 0.82rem;
+  }
+
+  .chip-number {
+    font-size: 0.72rem;
+  }
+
+  .chip-name {
+    max-width: 130px;
+  }
+
+  .nav-link {
+    padding: 0.45rem 0.62rem;
+    font-size: 0.9rem;
+  }
+
+  .brand-text strong {
+    font-size: 1.05rem;
+  }
+
+  .tier-badge {
+    font-size: 0.76rem;
+  }
+
+  .tier-badge-sm {
+    font-size: 0.72rem;
+  }
+
+  .table-sub,
+  .delta-caption {
+    font-size: 0.74rem;
+  }
+
+  .row-error,
+  .row-status,
+  .save-status {
+    font-size: 0.74rem;
+  }
+
+  .admin-note {
+    font-size: 0.88rem;
+  }
+
+  .ranking-summary {
+    gap: 12px 18px;
+    padding: 14px;
+  }
+
+  .ranking-summary-item .eyebrow {
+    font-size: 0.68rem;
+  }
+
+  .ranking-summary-item strong {
+    font-size: 1.08rem;
+  }
+
+  .ranking-summary-item strong small {
+    font-size: 0.72rem;
+  }
+
+  .podium-card strong {
+    font-size: 0.78rem;
+  }
+
+  .podium-club {
+    font-size: 0.68rem;
+  }
+
+  .podium-points {
+    font-size: 0.98rem;
+  }
+
+  .podium-card .avatar {
+    font-size: 0.64rem;
+  }
+
+  /* Formulários e filtros ocupam a largura disponível */
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  .search-field,
+  .select-field,
+  .field.grow {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .search-field input,
+  .select-field select {
+    width: 100%;
+  }
+
+  .filter-bar,
+  .score-toolbar {
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .inline-form {
+    gap: 10px;
+    padding: 13px;
+  }
+
+  .inline-form .field,
+  .inline-form .field.grow {
+    flex: 1 1 100%;
+  }
+
+  .inline-input,
+  .score-input {
+    width: 100%;
+    min-width: 0;
+  }
+
+  /* Tabelas: cada linha vira um card compacto, sem rolagem lateral */
+  .table-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow: visible;
+  }
+
+  .data-table,
+  .score-table {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .data-table thead {
+    display: none;
+  }
+
+  .data-table tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .data-table tbody tr {
+    position: relative;
+    display: block;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.025);
+  }
+
+  .data-table tbody tr:hover {
+    background: rgba(139, 92, 246, 0.055);
+  }
+
+  .data-table td {
+    position: relative;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 7px 0 7px 46%;
+    border: 0;
+    border-bottom: 1px dashed rgba(148, 163, 184, 0.13);
+    text-align: right;
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+  }
+
+  .data-table td:first-child {
+    padding-top: 0;
+  }
+
+  .data-table td:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .data-table td::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 42%;
+    color: var(--muted);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    line-height: 1.35;
+    text-align: left;
+    text-transform: uppercase;
+  }
+
+  .data-table td[data-label=""] {
+    padding-left: 0;
+    border-bottom: 0;
+    text-align: left;
+  }
+
+  .data-table td[data-label=""]::before {
+    content: none;
+  }
+
+  .data-table td.cell-primary {
+    padding: 0 36px 8px 0;
+    border-bottom: 0;
+    text-align: left;
+    font-size: 1rem;
+  }
+
+  .data-table td.cell-primary::before {
+    content: none;
+  }
+
+  .data-table td.cell-primary .member-cell {
+    min-width: 0;
+    gap: 8px;
+  }
+
+  .data-table td.cell-primary .table-link {
+    overflow-wrap: anywhere;
+  }
+
+  .data-table td.cell-primary .bar-track {
+    min-width: 0;
+    margin-top: 8px;
+  }
+
+  .data-table td.cell-rank {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    width: auto;
+    padding: 0;
+    border: 0;
+    text-align: right;
+  }
+
+  .data-table td.cell-rank::before {
+    content: none;
+  }
+
+  .data-table td.cell-actions {
+    padding-left: 0;
+    border-bottom: 0;
+    text-align: left;
+  }
+
+  .data-table td.cell-actions::before {
+    content: none;
+  }
+
+  .data-table td.cell-actions .row-actions {
+    justify-content: flex-start;
+  }
+
+  .data-table td input,
+  .data-table td select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  /* Gráfico do membro também sem rolagem lateral */
+  .progress-chart {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    gap: 12px 8px;
+    min-height: 0;
+  }
+
+  .chart-col {
+    flex: 1 1 64px;
+    min-width: 0;
+    height: 220px;
+  }
+
+  .chart-value,
+  .chart-label {
+    font-size: 0.74rem;
+  }
+
+  .chart-sub {
+    font-size: 0.68rem;
+  }
+
+  .profile-identity {
+    min-width: 0;
+  }
+
+  .profile-identity h2 {
+    overflow-wrap: anywhere;
+  }
+
+  .club-card {
+    padding: 16px;
+  }
+
+  .tier-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+
+  .login-page {
+    padding-top: 24px;
+  }
+
+  .login-card {
+    padding: 22px;
+  }
+
+  .login-hint {
+    font-size: 0.76rem;
   }
 }
 

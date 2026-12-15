@@ -1,4 +1,4 @@
-import { Link, useSearchParams } from 'react-router-dom'
+import { useSearchParams } from 'react-router-dom'
 import { api } from '../api/client'
 import type {
   ClubRankingDto,
@@ -69,11 +69,6 @@ export function SeasonsPage() {
         eyebrow="Histórico da liga"
         title="Temporadas"
         description="Ranking geral, evolução, clubes e distribuição de patentes de cada temporada."
-        actions={
-          <Link className="btn btn-ghost btn-sm" to="/admin">
-            Gerenciar temporadas
-          </Link>
-        }
       />
 
       {seasonsState.loading && <LoadingState label="Carregando temporadas…" />}
@@ -86,11 +81,7 @@ export function SeasonsPage() {
         <EmptyState
           title="Nenhuma temporada cadastrada"
           description="Crie a primeira temporada no painel administrativo. A numeração é automática: 1, 2, 3…"
-        >
-          <Link className="btn btn-primary btn-sm" to="/admin">
-            Criar temporada
-          </Link>
-        </EmptyState>
+        />
       )}
 
       {seasons.length > 0 && (

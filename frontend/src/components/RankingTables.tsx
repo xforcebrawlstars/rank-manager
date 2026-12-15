@@ -48,10 +48,10 @@ export function SeasonRankingTable({
         <tbody>
           {rows.map(entry => (
             <tr key={entry.memberId}>
-              <td>
+              <td className="cell-rank" data-label="">
                 <PositionBadge position={entry.position} />
               </td>
-              <td>
+              <td className="cell-primary" data-label="">
                 <div className="member-cell">
                   <Avatar name={entry.memberName} />
                   <Link className="table-link" to={`/membros/${entry.memberId}`}>
@@ -59,12 +59,12 @@ export function SeasonRankingTable({
                   </Link>
                 </div>
               </td>
-              <td className="muted">{entry.clubName}</td>
-              <td className="num strong">{formatPoints(entry.points)}</td>
-              <td>
+              <td className="muted" data-label="Clube">{entry.clubName}</td>
+              <td className="num strong" data-label="Pontos">{formatPoints(entry.points)}</td>
+              <td data-label="Patente">
                 <PatenteBadge patente={entry.patente} small />
               </td>
-              <td className="num">
+              <td className="num" data-label="Variação">
                 <DeltaBadge delta={entry.deltaPoints} tierChange={entry.tierChange} />
                 <span className="delta-caption">
                   {entry.deltaPoints === null ? 'Estreia' : entry.pointsTrend}
@@ -116,10 +116,10 @@ export function EvolutionTable({
         <tbody>
           {rows.map(entry => (
             <tr key={entry.memberId}>
-              <td>
+              <td className="cell-rank" data-label="">
                 <PositionBadge position={entry.position} />
               </td>
-              <td>
+              <td className="cell-primary" data-label="">
                 <div className="member-cell">
                   <Avatar name={entry.memberName} />
                   <Link className="table-link" to={`/membros/${entry.memberId}`}>
@@ -127,14 +127,14 @@ export function EvolutionTable({
                   </Link>
                 </div>
               </td>
-              <td className="muted">{entry.clubName}</td>
-              <td className="num muted">{formatPoints(entry.previousPoints)}</td>
-              <td className="num strong">{formatPoints(entry.points)}</td>
-              <td className="num">
+              <td className="muted" data-label="Clube">{entry.clubName}</td>
+              <td className="num muted" data-label="Anterior">{formatPoints(entry.previousPoints)}</td>
+              <td className="num strong" data-label="Atual">{formatPoints(entry.points)}</td>
+              <td className="num" data-label="Evolução">
                 <DeltaBadge delta={entry.deltaPoints} tierChange={entry.tierChange} />
                 <span className="delta-caption">{entry.pointsTrend}</span>
               </td>
-              <td>
+              <td data-label="Patente">
                 <PatenteBadge patente={entry.patente} small />
                 <span className="delta-caption">Patente {entry.tierChange.toLowerCase()}</span>
               </td>
@@ -185,10 +185,10 @@ export function OverallRankingTable({
         <tbody>
           {rows.map(entry => (
             <tr key={entry.memberId}>
-              <td>
+              <td className="cell-rank" data-label="">
                 <PositionBadge position={entry.position} />
               </td>
-              <td>
+              <td className="cell-primary" data-label="">
                 <div className="member-cell">
                   <Avatar name={entry.memberName} />
                   <Link className="table-link" to={`/membros/${entry.memberId}`}>
@@ -196,14 +196,14 @@ export function OverallRankingTable({
                   </Link>
                 </div>
               </td>
-              <td className="muted">{entry.currentClubName ?? '—'}</td>
-              <td className="num">{entry.seasonsPlayed}</td>
-              <td className="num">{formatPoints(Math.round(entry.averagePoints))}</td>
-              <td className="num" title={`${entry.bestSeasonName}: ${formatPoints(entry.bestSeasonPoints)} pontos`}>
+              <td className="muted" data-label="Clube atual">{entry.currentClubName ?? '—'}</td>
+              <td className="num" data-label="Temporadas">{entry.seasonsPlayed}</td>
+              <td className="num" data-label="Média">{formatPoints(Math.round(entry.averagePoints))}</td>
+              <td className="num" data-label="Melhor" title={`${entry.bestSeasonName}: ${formatPoints(entry.bestSeasonPoints)} pontos`}>
                 {formatPoints(entry.bestSeasonPoints)}
               </td>
-              <td className="num strong">{formatPoints(entry.totalPoints)}</td>
-              <td>
+              <td className="num strong" data-label="Total">{formatPoints(entry.totalPoints)}</td>
+              <td data-label="Patente atual">
                 <PatenteBadge patente={entry.currentPatente} small />
               </td>
             </tr>
@@ -246,10 +246,10 @@ export function ClubRankingTable({ entries }: { entries: ClubRankingEntryDto[] }
 
             return (
               <tr key={entry.clubId}>
-                <td>
+                <td className="cell-rank" data-label="">
                   <PositionBadge position={entry.position} />
                 </td>
-                <td>
+                <td className="cell-primary" data-label="">
                   <strong>{entry.clubName}</strong>
                   <div className="bar-track" aria-hidden="true">
                     <span
@@ -258,10 +258,10 @@ export function ClubRankingTable({ entries }: { entries: ClubRankingEntryDto[] }
                     />
                   </div>
                 </td>
-                <td className="num">{stats.members}</td>
-                <td className="num strong">{formatPoints(stats.totalPoints)}</td>
-                <td className="num">{formatPoints(stats.averagePoints)}</td>
-                <td>
+                <td className="num" data-label="Membros pontuados">{stats.members}</td>
+                <td className="num strong" data-label="Pontos">{formatPoints(stats.totalPoints)}</td>
+                <td className="num" data-label="Média">{formatPoints(stats.averagePoints)}</td>
+                <td data-label="Patente">
                   <PatenteBadge patente={stats.rankName} small />
                 </td>
               </tr>

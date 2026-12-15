@@ -61,11 +61,6 @@ export function MembersPage() {
         eyebrow="Elenco da liga"
         title="Membros"
         description="Consulte o clube atual, a pontuação acumulada e a última patente de cada membro."
-        actions={
-          <Link className="btn btn-ghost btn-sm" to="/admin">
-            Gerenciar membros
-          </Link>
-        }
       />
 
       <section className="stat-grid" aria-label="Resumo de membros">
@@ -108,11 +103,7 @@ export function MembersPage() {
         <EmptyState
           title="Nenhum membro cadastrado"
           description="Cadastre clubes e membros no painel administrativo para começar."
-        >
-          <Link className="btn btn-primary btn-sm" to="/admin">
-            Cadastrar membros
-          </Link>
-        </EmptyState>
+        />
       ) : (
         <div className="card">
           <div className="table-wrap">
@@ -131,7 +122,7 @@ export function MembersPage() {
               <tbody>
                 {filtered.map(member => (
                   <tr key={member.id}>
-                    <td>
+                    <td className="cell-primary" data-label="">
                       <div className="member-cell">
                         <Avatar name={member.name} />
                         <Link className="table-link" to={`/membros/${member.id}`}>
@@ -139,16 +130,16 @@ export function MembersPage() {
                         </Link>
                       </div>
                     </td>
-                    <td className="muted">{member.currentClubName}</td>
-                    <td className="num">{member.seasonsPlayed}</td>
-                    <td className="num strong">{formatPoints(member.totalPoints)}</td>
-                    <td className="num">
+                    <td className="muted" data-label="Clube atual">{member.currentClubName}</td>
+                    <td className="num" data-label="Temporadas">{member.seasonsPlayed}</td>
+                    <td className="num strong" data-label="Total">{formatPoints(member.totalPoints)}</td>
+                    <td className="num" data-label="Última temporada">
                       {member.lastSeasonPoints === null ? <span className="muted">—</span> : formatPoints(member.lastSeasonPoints)}
                     </td>
-                    <td>
+                    <td data-label="Última patente">
                       <PatenteBadge patente={member.lastPatente} small />
                     </td>
-                    <td className="num">
+                    <td className="cell-actions" data-label="">
                       <Link className="btn btn-ghost btn-xs" to={`/membros/${member.id}`}>
                         Ver perfil
                       </Link>

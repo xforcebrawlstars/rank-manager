@@ -67,11 +67,6 @@ export function ClubsPage() {
         eyebrow="Equipes"
         title="Clubes"
         description="Ranking histórico por clube e elenco atual de cada equipe."
-        actions={
-          <Link className="btn btn-ghost btn-sm" to="/admin">
-            Gerenciar clubes
-          </Link>
-        }
       />
 
       <section className="stat-grid" aria-label="Resumo de clubes">
@@ -166,9 +161,6 @@ export function ClubsPage() {
             <span className="state-icon" aria-hidden="true"><i className="fa-solid fa-shield-halved" /></span>
             <h3>Nenhum clube cadastrado</h3>
             <p>Cadastre o primeiro clube no painel administrativo.</p>
-            <Link className="btn btn-primary btn-sm" to="/admin">
-              Cadastrar clube
-            </Link>
           </div>
         ) : (
           <div className="club-grid">

@@ -204,7 +204,7 @@ function MemberRow({
 
   return (
     <tr>
-      <td>
+      <td className="cell-primary" data-label="">
         <input
           className="inline-input"
           value={name}
@@ -214,7 +214,7 @@ function MemberRow({
         />
         {error && <span className="row-error">{error}</span>}
       </td>
-      <td>
+      <td data-label="Clube atual">
         <select
           className="inline-input"
           value={clubId}
@@ -228,9 +228,9 @@ function MemberRow({
           ))}
         </select>
       </td>
-      <td className="num">{member.seasonsPlayed}</td>
-      <td className="num">{formatPoints(member.totalPoints)}</td>
-      <td>
+      <td className="num" data-label="Temporadas">{member.seasonsPlayed}</td>
+      <td className="num" data-label="Pontos">{formatPoints(member.totalPoints)}</td>
+      <td className="cell-actions" data-label="">
         <div className="row-actions">
           <button
             type="button"

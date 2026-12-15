@@ -168,10 +168,10 @@ function SeasonRow({
 
   return (
     <tr>
-      <td>
+      <td className="cell-primary" data-label="">
         <span className="season-number">T{season.number}</span>
       </td>
-      <td>
+      <td data-label="Nome">
         <input
           className="inline-input"
           value={name}
@@ -181,9 +181,9 @@ function SeasonRow({
         />
         {error && <span className="row-error">{error}</span>}
       </td>
-      <td className="num">{season.scoredMembers}</td>
-      <td className="muted">{formatDate(season.createdAt)}</td>
-      <td>
+      <td className="num" data-label="Membros pontuados">{season.scoredMembers}</td>
+      <td className="muted" data-label="Criada em">{formatDate(season.createdAt)}</td>
+      <td className="cell-actions" data-label="">
         <div className="row-actions">
           <button
             type="button"
