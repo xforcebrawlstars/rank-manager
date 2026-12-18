@@ -1156,6 +1156,83 @@ h3 {
   white-space: nowrap;
 }
 
+/* Comparação livre entre temporadas */
+.evolution-comparison {
+  min-width: 0;
+}
+
+.evolution-compare {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  border: 1px solid rgba(139, 92, 246, 0.22);
+  border-radius: 14px;
+  background:
+    radial-gradient(340px 110px at 0% 0%, rgba(139, 92, 246, 0.14), transparent 70%),
+    rgba(255, 255, 255, 0.022);
+}
+
+.evolution-compare .evolution-select {
+  flex: 1 1 210px;
+  min-width: 0;
+}
+
+.evolution-compare .evolution-select > span {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+}
+
+.evolution-compare .evolution-select > span em {
+  color: var(--primary-soft);
+  font-style: normal;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.evolution-compare select {
+  width: 100%;
+  min-width: 0;
+  border-color: rgba(139, 92, 246, 0.32);
+  background: rgba(8, 11, 22, 0.72);
+}
+
+.evolution-compare select:hover:not(:disabled) {
+  border-color: rgba(139, 92, 246, 0.6);
+}
+
+.evolution-compare select:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.evolution-compare-arrow {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 36px;
+  flex: 0 0 auto;
+  color: var(--primary-soft);
+  font-size: 0.7rem;
+  opacity: 0.85;
+}
+
+.evolution-caption {
+  margin: -4px 0 12px;
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+.evolution-caption strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
 .season-banner {
   display: flex;
   align-items: center;
@@ -2350,6 +2427,24 @@ code {
 
   .login-hint {
     font-size: 0.76rem;
+  }
+
+  .evolution-compare {
+    align-items: stretch;
+    gap: 9px;
+    padding: 11px;
+  }
+
+  .evolution-compare .evolution-select {
+    flex: 1 1 100%;
+  }
+
+  .evolution-compare-arrow {
+    display: none;
+  }
+
+  .evolution-caption {
+    font-size: 0.74rem;
   }
 }
 

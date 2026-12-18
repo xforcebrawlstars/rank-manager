@@ -30,9 +30,13 @@ public class RankingsController(RankingService rankingService) : ControllerBase
     }
 
     [HttpGet("evolution")]
-    public async Task<ActionResult<EvolutionRankingDto>> Evolution([FromQuery] Guid? seasonId, CancellationToken ct)
+    public async Task<ActionResult<EvolutionRankingDto>> Evolution(
+        [FromQuery] Guid? seasonId,
+        [FromQuery] Guid? baseSeasonId,
+        [FromQuery] Guid? comparedSeasonId,
+        CancellationToken ct)
     {
-        return Ok(await rankingService.GetEvolutionRankingAsync(seasonId, ct));
+        return Ok(await rankingService.GetEvolutionRankingAsync(seasonId, baseSeasonId, comparedSeasonId, ct));
     }
 
     [HttpGet("tiers")]

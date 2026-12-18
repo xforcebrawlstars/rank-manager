@@ -6,7 +6,7 @@ import type {
   SeasonRankingEntryDto,
   TierCountDto
 } from '../api/types'
-import { formatPoints } from '../lib/format'
+import { formatPoints, formatSignedPercent } from '../lib/format'
 import { getClubRankingStats } from '../lib/clubRanking'
 import { Avatar, DeltaBadge, PatenteBadge, PositionBadge } from './Badges'
 import { EmptyState } from './States'
@@ -114,32 +114,45 @@ export function EvolutionTable({
           </tr>
         </thead>
         <tbody>
-          {rows.map(entry => (
-            <tr key={entry.memberId}>
-              <td className="cell-rank" data-label="">
-                <PositionBadge position={entry.position} />
-              </td>
-              <td className="cell-primary" data-label="">
-                <div className="member-cell">
-                  <Avatar name={entry.memberName} />
-                  <Link className="table-link" to={`/membros/${entry.memberId}`}>
-                    {entry.memberName}
-                  </Link>
-                </div>
-              </td>
-              <td className="muted" data-label="Clube">{entry.clubName}</td>
-              <td className="num muted" data-label="Anterior">{formatPoints(entry.previousPoints)}</td>
-              <td className="num strong" data-label="Atual">{formatPoints(entry.points)}</td>
-              <td className="num" data-label="Evolução">
-                <DeltaBadge delta={entry.deltaPoints} tierChange={entry.tierChange} />
-                <span className="delta-caption">{entry.pointsTrend}</span>
-              </td>
-              <td data-label="Patente">
-                <PatenteBadge patente={entry.patente} small />
-                <span className="delta-caption">Patente {entry.tierChange.toLowerCase()}</span>
-              </td>
-            </tr>
-          ))}
+          {rows.map(entry => {
+            const previousPoints = Number.isFinite(entry.previousPoints) ? entry.previousPoints : 0
+            const currentPoints = Number.isFinite(entry.points) ? entry.points : 0
+            const percent =
+              previousPoints > 0 ? ((currentPoints - previousPoints) / previousPoints) * 100 : null
+            const percentLabel = percent === null ? '' : formatSignedPercent(percent)
+
+            return (
+              <tr key={entry.memberId}>
+                <td className="cell-rank" data-label="">
+                  <PositionBadge position={entry.position} />
+                </td>
+                <td className="cell-primary" data-label="">
+                  <div className="member-cell">
+                    <Avatar name={entry.memberName} />
+                    <Link className="table-link" to={`/membros/${entry.memberId}`}>
+                      {entry.memberName}
+                    </Link>
+                  </div>
+                </td>
+                <td className="muted" data-label="Clube">{entry.clubName}</td>
+                <td className="num muted" data-label="Anterior">{formatPoints(previousPoints)}</td>
+                <td className="num strong" data-label="Atual">{formatPoints(currentPoints)}</td>
+                <td className="num" data-label="Evolução">
+                  <DeltaBadge delta={entry.deltaPoints} tierChange={entry.tierChange} />
+                  <span className="delta-caption">
+                    {entry.pointsTrend}
+                    {percentLabel ? ` · ${percentLabel}` : ''}
+                  </span>
+                </td>
+                <td data-label="Patente">
+                  <PatenteBadge patente={entry.patente} small />
+                  <span className="delta-caption">
+                    {entry.tierChange ? `Patente ${entry.tierChange.toLowerCase()}` : 'Sem patente anterior'}
+                  </span>
+                </td>
+              </tr>
+            )
+          })}
         </tbody>
       </table>
     </div>

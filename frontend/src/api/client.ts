@@ -122,8 +122,14 @@ export const api = {
     overall: () => request<OverallRankingEntryDto[]>('/api/rankings/overall'),
     clubs: (seasonId?: string | null) =>
       request<ClubRankingDto>(`/api/rankings/clubs${seasonQuery(seasonId)}`),
-    evolution: (seasonId?: string | null) =>
-      request<EvolutionRankingDto>(`/api/rankings/evolution${seasonQuery(seasonId)}`),
+    evolution: (params?: { baseSeasonId?: string | null; comparedSeasonId?: string | null }) => {
+      const query = new URLSearchParams()
+      if (params?.baseSeasonId) query.set('baseSeasonId', params.baseSeasonId)
+      if (params?.comparedSeasonId) query.set('comparedSeasonId', params.comparedSeasonId)
+      const suffix = query.toString()
+
+      return request<EvolutionRankingDto>(`/api/rankings/evolution${suffix ? `?${suffix}` : ''}`)
+    },
     tiers: (seasonId?: string | null) =>
       request<TierDistributionDto>(`/api/rankings/tiers${seasonQuery(seasonId)}`)
   }

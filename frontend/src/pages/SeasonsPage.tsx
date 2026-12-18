@@ -2,7 +2,6 @@ import { useSearchParams } from 'react-router-dom'
 import { api } from '../api/client'
 import type {
   ClubRankingDto,
-  EvolutionRankingDto,
   SeasonRankingDto,
   SeasonDto,
   TierDistributionDto
@@ -10,7 +9,8 @@ import type {
 import { PageHeader } from '../components/PageHeader'
 import { PatenteBadge } from '../components/Badges'
 import { CopyRankingButton } from '../components/CopyRankingButton'
-import { ClubRankingTable, EvolutionTable, SeasonRankingTable, TierGrid } from '../components/RankingTables'
+import { EvolutionComparison } from '../components/EvolutionComparison'
+import { ClubRankingTable, SeasonRankingTable, TierGrid } from '../components/RankingTables'
 import { SeasonPicker } from '../components/SeasonPicker'
 import { StatCard } from '../components/StatCard'
 import { EmptyState, ErrorState, LoadingState } from '../components/States'
@@ -21,7 +21,6 @@ import { getSeasonRankingStats } from '../lib/seasonRanking'
 interface SeasonDetail {
   ranking: SeasonRankingDto
   clubs: ClubRankingDto
-  evolution: EvolutionRankingDto
   tiers: TierDistributionDto
 }
 
@@ -41,14 +40,13 @@ export function SeasonsPage() {
   const detailState = useApi<SeasonDetail | null>(async () => {
     if (!selectedId) return null
 
-    const [ranking, clubs, evolution, tiers] = await Promise.all([
+    const [ranking, clubs, tiers] = await Promise.all([
       api.rankings.season(selectedId),
       api.rankings.clubs(selectedId),
-      api.rankings.evolution(selectedId),
       api.rankings.tiers(selectedId)
     ])
 
-    return { ranking, clubs, evolution, tiers }
+    return { ranking, clubs, tiers }
   }, [selectedId])
 
   const detail = detailState.data
@@ -150,13 +148,15 @@ export function SeasonsPage() {
                       <span className="eyebrow">Comparação</span>
                       <h2>Maior evolução</h2>
                       <p className="section-subtitle">
-                        {detail.evolution.previousSeason
-                          ? `Variação em relação a ${detail.evolution.previousSeason.name}`
-                          : 'Não existe temporada anterior'}
+                        Compare a temporada base com a temporada comparada.
                       </p>
                     </div>
                   </div>
-                  <EvolutionTable entries={detail.evolution.ranking} />
+                  <EvolutionComparison
+                    seasons={seasons}
+                    defaultComparedSeasonId={selectedId}
+                    singleSeasonDescription="Não existe temporada anterior para comparar."
+                  />
                 </section>
 
                 <section className="card card-padded">

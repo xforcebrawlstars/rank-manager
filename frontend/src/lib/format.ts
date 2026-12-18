@@ -8,6 +8,16 @@ export function formatSigned(value: number): string {
   return `${value > 0 ? '+' : ''}${numberFormatter.format(value)}`
 }
 
+export function formatSignedPercent(value: number): string {
+  if (!Number.isFinite(value)) return ''
+
+  const rounded = Math.round(value * 10) / 10
+  const sign = rounded > 0 ? '+' : rounded < 0 ? '-' : ''
+  const formatted = Math.abs(rounded).toLocaleString('pt-BR', { maximumFractionDigits: 1 })
+
+  return `${sign}${formatted}%`
+}
+
 export function formatDate(iso: string): string {
   return new Intl.DateTimeFormat('pt-BR', { dateStyle: 'medium' }).format(new Date(iso))
 }

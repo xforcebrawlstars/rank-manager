@@ -1,6 +1,7 @@
 using ClubeManager.Api.Contracts;
 using ClubeManager.Api.Data;
 using ClubeManager.Api.Domain;
+using ClubeManager.Api.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace ClubeManager.Api.Services;
@@ -222,58 +223,97 @@ public class RankingService(AppDbContext db)
             RankCalculator.GetName(seasonAveragePoints));
     }
 
-    /// <summary>Maior evolução: diferença de pontos em relação à temporada imediatamente anterior.</summary>
-    public async Task<EvolutionRankingDto> GetEvolutionRankingAsync(Guid? seasonId, CancellationToken ct = default)
-    {
-        var season = seasonId is null
-            ? await db.Seasons.AsNoTracking().OrderByDescending(s => s.Number).FirstOrDefaultAsync(ct)
-            : await db.Seasons.AsNoTracking().FirstOrDefaultAsync(s => s.Id == seasonId, ct);
+    public Task<EvolutionRankingDto> GetEvolutionRankingAsync(Guid? seasonId, CancellationToken ct = default) =>
+        GetEvolutionRankingCoreAsync(seasonId, null, null, ct);
 
-        if (season is null)
+    /// <summary>
+    /// Maior evolução entre duas temporadas. Sem par explícito, compara a temporada
+    /// informada (ou a mais recente) com a imediatamente anterior.
+    /// </summary>
+    public Task<EvolutionRankingDto> GetEvolutionRankingAsync(
+        Guid? seasonId,
+        Guid? baseSeasonId,
+        Guid? comparedSeasonId,
+        CancellationToken ct = default) =>
+        GetEvolutionRankingCoreAsync(seasonId, baseSeasonId, comparedSeasonId, ct);
+
+    private async Task<EvolutionRankingDto> GetEvolutionRankingCoreAsync(
+        Guid? seasonId,
+        Guid? baseSeasonId,
+        Guid? comparedSeasonId,
+        CancellationToken ct)
+    {
+        var requestedComparedId = comparedSeasonId ?? seasonId;
+        Season? compared;
+
+        if (requestedComparedId is null)
+        {
+            compared = await db.Seasons.AsNoTracking()
+                .OrderByDescending(s => s.Number)
+                .FirstOrDefaultAsync(ct);
+        }
+        else
+        {
+            var comparedIdValue = requestedComparedId.Value;
+            compared = await db.Seasons.AsNoTracking()
+                .FirstOrDefaultAsync(s => s.Id == comparedIdValue, ct);
+        }
+
+        if (compared is null)
         {
             return new EvolutionRankingDto(null, null, Array.Empty<EvolutionEntryDto>());
         }
 
-        var previous = await db.Seasons.AsNoTracking()
-            .Where(s => s.Number < season.Number)
-            .OrderByDescending(s => s.Number)
-            .FirstOrDefaultAsync(ct);
-
-        var seasonDto = new SeasonDto(
-            season.Id,
-            season.Number,
-            season.Name,
-            season.CreatedAt,
-            await db.Scores.CountAsync(s => s.SeasonId == season.Id, ct));
-
-        if (previous is null)
+        Season? baseSeason;
+        if (baseSeasonId is not null)
         {
-            return new EvolutionRankingDto(seasonDto, null, Array.Empty<EvolutionEntryDto>());
+            var baseSeasonIdValue = baseSeasonId.Value;
+            baseSeason = await db.Seasons.AsNoTracking()
+                .FirstOrDefaultAsync(s => s.Id == baseSeasonIdValue, ct);
+        }
+        else
+        {
+            baseSeason = await db.Seasons.AsNoTracking()
+                .Where(s => s.Number < compared.Number)
+                .OrderByDescending(s => s.Number)
+                .FirstOrDefaultAsync(ct);
         }
 
-        var previousDto = new SeasonDto(
-            previous.Id,
-            previous.Number,
-            previous.Name,
-            previous.CreatedAt,
-            await db.Scores.CountAsync(s => s.SeasonId == previous.Id, ct));
+        var comparedDto = new SeasonDto(
+            compared.Id,
+            compared.Number,
+            compared.Name,
+            compared.CreatedAt,
+            await db.Scores.CountAsync(s => s.SeasonId == compared.Id, ct));
 
-        var currentScores = await db.Scores.AsNoTracking()
-            .Where(s => s.SeasonId == season.Id)
+        if (baseSeason is null)
+        {
+            return new EvolutionRankingDto(comparedDto, null, Array.Empty<EvolutionEntryDto>());
+        }
+
+        var baseDto = new SeasonDto(
+            baseSeason.Id,
+            baseSeason.Number,
+            baseSeason.Name,
+            baseSeason.CreatedAt,
+            await db.Scores.CountAsync(s => s.SeasonId == baseSeason.Id, ct));
+
+        var comparedScores = await db.Scores.AsNoTracking()
+            .Where(s => s.SeasonId == compared.Id)
             .Include(s => s.Member)
                 .ThenInclude(m => m.CurrentClub)
             .ToListAsync(ct);
 
-        var previousScores = await db.Scores.AsNoTracking()
-            .Where(s => s.SeasonId == previous.Id)
+        var baseScores = await db.Scores.AsNoTracking()
+            .Where(s => s.SeasonId == baseSeason.Id)
             .ToDictionaryAsync(s => s.MemberId, s => s.Points, ct);
 
-        var entries = currentScores
-            .Where(s => previousScores.ContainsKey(s.MemberId))
+        var entries = comparedScores
+            .Where(s => baseScores.ContainsKey(s.MemberId))
             .Select(score =>
             {
-                var previousPoints = previousScores[score.MemberId];
-                var delta = score.Points - previousPoints;
+                var basePoints = baseScores[score.MemberId];
+                var delta = score.Points - basePoints;
 
                 return new EvolutionEntryDto(
                     0,
@@ -281,15 +321,15 @@ public class RankingService(AppDbContext db)
                     score.Member.Name,
                     score.Member.CurrentClubId,
                     score.Member.CurrentClub.Name,
-                    season.Id,
-                    season.Number,
+                    compared.Id,
+                    compared.Number,
                     score.Points,
                     RankCalculator.GetName(score.Points),
-                    previousPoints,
-                    RankCalculator.GetName(previousPoints),
+                    basePoints,
+                    RankCalculator.GetName(basePoints),
                     delta,
-                    RankCalculator.GetPointsTrend(previousPoints, score.Points),
-                    RankCalculator.GetTierChange(previousPoints, score.Points));
+                    RankCalculator.GetPointsTrend(basePoints, score.Points),
+                    RankCalculator.GetTierChange(basePoints, score.Points));
             })
             .OrderByDescending(e => e.DeltaPoints)
             .ThenByDescending(e => e.Points)
@@ -297,7 +337,7 @@ public class RankingService(AppDbContext db)
             .Select((e, index) => e with { Position = index + 1 })
             .ToList();
 
-        return new EvolutionRankingDto(seasonDto, previousDto, entries);
+        return new EvolutionRankingDto(comparedDto, baseDto, entries);
     }
 
     /// <summary>Distribuição de patentes na temporada (todas as faixas, inclusive com 0 membros).</summary>

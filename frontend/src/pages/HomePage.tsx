@@ -4,14 +4,14 @@ import { api } from '../api/client'
 import type {
   ClubDto,
   ClubRankingDto,
-  EvolutionRankingDto,
   MemberDto,
   OverallRankingEntryDto,
   SeasonDto,
   SeasonRankingDto
 } from '../api/types'
 import { Avatar, PatenteBadge } from '../components/Badges'
-import { ClubRankingTable, EvolutionTable, OverallRankingTable, SeasonRankingTable } from '../components/RankingTables'
+import { EvolutionComparison } from '../components/EvolutionComparison'
+import { ClubRankingTable, OverallRankingTable, SeasonRankingTable } from '../components/RankingTables'
 import { StatCard } from '../components/StatCard'
 import { ErrorState, LoadingState } from '../components/States'
 import { formatPoints } from '../lib/format'
@@ -24,7 +24,6 @@ interface HomeData {
   latest: SeasonDto | null
   seasonRanking: SeasonRankingDto | null
   clubRanking: ClubRankingDto | null
-  evolution: EvolutionRankingDto | null
 }
 
 export function HomePage() {
@@ -50,18 +49,16 @@ export function HomePage() {
         const latest = seasons.length > 0 ? seasons[seasons.length - 1] : null
         let seasonRanking: SeasonRankingDto | null = null
         let clubRanking: ClubRankingDto | null = null
-        let evolution: EvolutionRankingDto | null = null
 
         if (latest) {
-          ;[seasonRanking, clubRanking, evolution] = await Promise.all([
+          ;[seasonRanking, clubRanking] = await Promise.all([
             api.rankings.season(latest.id),
-            api.rankings.clubs(latest.id),
-            api.rankings.evolution(latest.id)
+            api.rankings.clubs(latest.id)
           ])
         }
 
         if (active) {
-          setData({ seasons, members, clubs, overall, latest, seasonRanking, clubRanking, evolution })
+          setData({ seasons, members, clubs, overall, latest, seasonRanking, clubRanking })
         }
       } catch (reason) {
         if (active) {
@@ -98,7 +95,7 @@ export function HomePage() {
     )
   }
 
-  const { seasons, members, clubs, overall, latest, seasonRanking, clubRanking, evolution } = data
+  const { seasons, members, clubs, overall, latest, seasonRanking, clubRanking } = data
   const top3 = seasonRanking?.ranking.slice(0, 3) ?? []
   const totalPoints = overall.reduce((sum, entry) => sum + entry.totalPoints, 0)
   const latestScored = latest?.scoredMembers ?? 0
@@ -230,9 +227,7 @@ export function HomePage() {
               <span className="eyebrow">Quem mais cresceu</span>
               <h2>Maior evolução</h2>
               <p className="section-subtitle">
-                {evolution?.previousSeason
-                  ? `Comparado a ${evolution.previousSeason.name}`
-                  : 'Sem temporada anterior para comparar'}
+                Escolha a temporada base e a temporada comparada.
               </p>
             </div>
             <Link className="text-link" to="/temporadas">
@@ -240,14 +235,10 @@ export function HomePage() {
             </Link>
           </div>
 
-          <EvolutionTable
-            entries={evolution?.ranking ?? []}
+          <EvolutionComparison
+            seasons={seasons}
+            defaultComparedSeasonId={latest?.id ?? null}
             limit={5}
-            emptyDescription={
-              evolution?.previousSeason
-                ? 'Nenhum membro possui pontuação nas duas temporadas comparadas.'
-                : 'A evolução aparece a partir da segunda temporada.'
-            }
           />
         </section>
 
