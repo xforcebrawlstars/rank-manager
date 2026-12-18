@@ -86,8 +86,8 @@ public class MembersController(AppDbContext db, MemberService memberService) : C
                 return BadRequest(new { message = "Selecione um clube válido para o membro." });
             }
 
-            // Troca o clube atual. O histórico de temporadas anteriores permanece intacto,
-            // pois cada lançamento guarda o próprio ClubId.
+            // Troca o clube atual. O ClubId dos lançamentos é mantido como registro
+            // histórico, mas as agregações por clube contabilizam os pontos no novo clube.
             member.CurrentClubId = newClub.Id;
             member.CurrentClub = newClub;
         }

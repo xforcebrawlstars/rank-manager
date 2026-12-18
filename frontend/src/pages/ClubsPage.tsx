@@ -66,7 +66,7 @@ export function ClubsPage() {
       <PageHeader
         eyebrow="Equipes"
         title="Clubes"
-        description="Ranking histórico por clube e elenco atual de cada equipe."
+        description="Ranking por clube e elenco atual de cada equipe."
       />
 
       <section className="stat-grid" aria-label="Resumo de clubes">
@@ -92,8 +92,8 @@ export function ClubsPage() {
           <h2>Pontuação dos clubes</h2>
           <p className="section-subtitle">
             {selectedSeason
-              ? `Somente a ${selectedSeason.name}. O clube considerado é o registrado no lançamento.`
-              : 'Soma de todas as temporadas. O clube considerado é o registrado em cada lançamento.'}
+              ? `Somente a ${selectedSeason.name}, sempre pelo clube atual de cada membro.`
+              : 'Soma de todas as temporadas, sempre pelo clube atual de cada membro.'}
           </p>
         </div>
       </div>
@@ -155,7 +155,7 @@ export function ClubsPage() {
             <span className="eyebrow">Elenco atual</span>
             <h2>Clubes e membros</h2>
             <p className="section-subtitle">
-              Membros aparecem no clube em que estão hoje; o ranking acima preserva o clube de cada temporada.
+              Os pontos acompanham o clube atual do membro, inclusive no ranking acima.
             </p>
           </div>
         </div>

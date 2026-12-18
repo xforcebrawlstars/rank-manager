@@ -39,7 +39,7 @@ public class RankingService(AppDbContext db)
         var scores = await db.Scores.AsNoTracking()
             .Where(s => s.SeasonId == seasonId)
             .Include(s => s.Member)
-            .Include(s => s.Club)
+                .ThenInclude(m => m.CurrentClub)
             .ToListAsync(ct);
 
         var previousSeason = await db.Seasons.AsNoTracking()
@@ -69,8 +69,8 @@ public class RankingService(AppDbContext db)
                 index + 1,
                 score.MemberId,
                 score.Member.Name,
-                score.ClubId,
-                score.Club.Name,
+                score.Member.CurrentClubId,
+                score.Member.CurrentClub.Name,
                 score.Points,
                 RankCalculator.GetName(score.Points),
                 hasPrevious ? previousPoints : null,
@@ -170,9 +170,12 @@ public class RankingService(AppDbContext db)
         if (seasonId is not null) query = query.Where(s => s.SeasonId == seasonId);
 
         var scores = await query
-            .Select(s => new { s.ClubId, s.MemberId, s.Points })
+            .Select(s => new { ClubId = s.Member.CurrentClubId, s.MemberId, s.Points })
             .ToListAsync(ct);
 
+        // Os pontos acompanham o clube ATUAL do membro. O ClubId gravado no
+        // lançamento é histórico e não deve manter pontos no clube antigo após
+        // uma transferência.
         // Cada linha de Score é uma participação pontuada. No Acumulado, somar as
         // participações de todas as temporadas evita dividir pontos de várias
         // temporadas pela quantidade de membros únicos.
@@ -258,7 +261,7 @@ public class RankingService(AppDbContext db)
         var currentScores = await db.Scores.AsNoTracking()
             .Where(s => s.SeasonId == season.Id)
             .Include(s => s.Member)
-            .Include(s => s.Club)
+                .ThenInclude(m => m.CurrentClub)
             .ToListAsync(ct);
 
         var previousScores = await db.Scores.AsNoTracking()
@@ -276,8 +279,8 @@ public class RankingService(AppDbContext db)
                     0,
                     score.MemberId,
                     score.Member.Name,
-                    score.ClubId,
-                    score.Club.Name,
+                    score.Member.CurrentClubId,
+                    score.Member.CurrentClub.Name,
                     season.Id,
                     season.Number,
                     score.Points,

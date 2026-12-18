@@ -2,8 +2,8 @@ namespace ClubeManager.Api.Domain.Entities;
 
 /// <summary>
 /// Pontuação final de um membro em uma temporada.
-/// O ClubId é o clube do membro NO MOMENTO do lançamento, preservando o histórico
-/// mesmo que ele troque de clube depois.
+/// O ClubId registra o clube do membro NO MOMENTO do lançamento, preservando o histórico.
+/// As agregações por clube usam o clube atual do membro (Member.CurrentClubId).
 /// </summary>
 public class MemberSeasonScore
 {

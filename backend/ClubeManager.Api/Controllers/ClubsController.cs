@@ -22,7 +22,12 @@ public class ClubsController(AppDbContext db) : ControllerBase
             .ToDictionaryAsync(x => x.ClubId, x => x.Count, ct);
 
         var totals = await db.Scores.AsNoTracking()
-            .GroupBy(s => s.ClubId)
+            .Join(
+                db.Members.AsNoTracking(),
+                score => score.MemberId,
+                member => member.Id,
+                (score, member) => new { member.CurrentClubId, score.Points })
+            .GroupBy(x => x.CurrentClubId)
             .Select(g => new { ClubId = g.Key, Total = g.Sum(x => (long)x.Points) })
             .ToDictionaryAsync(x => x.ClubId, x => x.Total, ct);
 
@@ -41,7 +46,7 @@ public class ClubsController(AppDbContext db) : ControllerBase
 
         var memberCount = await db.Members.AsNoTracking().CountAsync(m => m.CurrentClubId == id, ct);
         var total = await db.Scores.AsNoTracking()
-            .Where(s => s.ClubId == id)
+            .Where(s => s.Member.CurrentClubId == id)
             .SumAsync(s => (long?)s.Points, ct) ?? 0;
 
         return Ok(new ClubDto(club.Id, club.Name, memberCount, total));
@@ -109,7 +114,7 @@ public class ClubsController(AppDbContext db) : ControllerBase
 
         var memberCount = await db.Members.AsNoTracking().CountAsync(m => m.CurrentClubId == id, ct);
         var total = await db.Scores.AsNoTracking()
-            .Where(s => s.ClubId == id)
+            .Where(s => s.Member.CurrentClubId == id)
             .SumAsync(s => (long?)s.Points, ct) ?? 0;
 
         return Ok(new ClubDto(club.Id, club.Name, memberCount, total));
