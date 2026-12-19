@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { api } from '../api/client'
 import type { ClubDto, MemberDto, SeasonDto } from '../api/types'
 import { Avatar, PatenteBadge } from '../components/Badges'
+import { MemberComparisonModal } from '../components/MemberComparisonModal'
 import { PageHeader } from '../components/PageHeader'
 import { StatCard } from '../components/StatCard'
 import { EmptyState, ErrorState, LoadingState } from '../components/States'
@@ -28,6 +29,7 @@ export function MembersPage() {
 
   const [search, setSearch] = useState('')
   const [clubFilter, setClubFilter] = useState('')
+  const [compareOpen, setCompareOpen] = useState(false)
 
   if (state.loading) {
     return (
@@ -56,6 +58,7 @@ export function MembersPage() {
   const totalPoints = members.reduce((sum, member) => sum + member.totalPoints, 0)
 
   return (
+    <>
     <div className="container page">
       <PageHeader
         eyebrow="Elenco da liga"
@@ -93,6 +96,15 @@ export function MembersPage() {
             ))}
           </select>
         </label>
+
+        <button
+          type="button"
+          className="btn btn-primary btn-sm compare-members-trigger"
+          onClick={() => setCompareOpen(true)}
+        >
+          <i className="fa-solid fa-code-compare" aria-hidden="true" />
+          Comparar membros
+        </button>
 
         <span className="filter-result">
           {filtered.length} {filtered.length === 1 ? 'membro' : 'membros'}
@@ -160,5 +172,14 @@ export function MembersPage() {
         </div>
       )}
     </div>
+
+    {compareOpen && (
+      <MemberComparisonModal
+        members={members}
+        clubs={clubs}
+        onClose={() => setCompareOpen(false)}
+      />
+    )}
+    </>
   )
 }
