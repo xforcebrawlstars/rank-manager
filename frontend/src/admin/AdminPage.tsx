@@ -6,12 +6,14 @@ import { AdminLogin } from './AdminLogin'
 import { AdminMembers } from './AdminMembers'
 import { AdminScores } from './AdminScores'
 import { AdminSeasons } from './AdminSeasons'
+import { AdminSocialLinks } from './AdminSocialLinks'
 
 const tabs = [
   { id: 'clubs', label: 'Clubes', icon: 'fa-solid fa-shield-halved' },
   { id: 'members', label: 'Membros', icon: 'fa-solid fa-users' },
   { id: 'seasons', label: 'Temporadas', icon: 'fa-solid fa-calendar-days' },
-  { id: 'scores', label: 'Pontuações', icon: 'fa-solid fa-bolt' }
+  { id: 'scores', label: 'Pontuações', icon: 'fa-solid fa-bolt' },
+  { id: 'social', label: 'Redes Sociais', icon: 'fa-solid fa-share-nodes' }
 ] as const
 
 type TabId = (typeof tabs)[number]['id']
@@ -71,6 +73,7 @@ export function AdminPage() {
         {tab === 'scores' && (
           <AdminScores token={session.token} onGoToSeasons={() => setTab('seasons')} />
         )}
+        {tab === 'social' && <AdminSocialLinks token={session.token} />}
       </div>
     </div>
   )

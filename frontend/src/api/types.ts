@@ -171,3 +171,14 @@ export interface TierDistributionDto {
   season: SeasonDto | null
   tiers: TierCountDto[]
 }
+
+export type SocialPlatform = 'tiktok' | 'instagram' | 'youtube'
+
+export interface FooterSocialLinkDto {
+  id: string
+  platform: SocialPlatform
+  username: string
+  url: string
+  displayOrder: number
+  isActive: boolean
+}

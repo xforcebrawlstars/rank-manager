@@ -273,16 +273,82 @@ h3 {
 
 .footer-inner {
   display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 14px;
   padding-block: 22px;
   font-size: 0.78rem;
   color: var(--muted);
+  min-width: 0;
+}
+
+.footer-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  min-width: 0;
 }
 
 .footer-inner p {
   margin: 0;
+}
+
+.footer-social {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.footer-social-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-social-list li {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.footer-social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 100%;
+  padding: 0.36rem 0.68rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  color: #cbd5e1;
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease, transform 0.14s ease;
+}
+
+.footer-social-link:hover {
+  border-color: rgba(139, 92, 246, 0.4);
+  background: rgba(139, 92, 246, 0.1);
+  color: var(--text);
+  transform: translateY(-1px);
+}
+
+.footer-social-link i {
+  flex: 0 0 auto;
+  color: var(--social-color, var(--primary-soft));
+  font-size: 0.86rem;
+  line-height: 1;
+}
+
+.footer-social-link span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* ------------------------------- Icons ------------------------------- */
@@ -1460,6 +1526,129 @@ select {
 .color-field {
   flex: 0 1 310px;
   min-width: 230px;
+}
+
+.social-platform-field {
+  flex: 0 1 165px;
+  min-width: 145px;
+}
+
+.social-order-field {
+  flex: 0 1 130px;
+  min-width: 110px;
+}
+
+.social-platform-field select {
+  width: 100%;
+}
+
+.social-preview {
+  display: flex;
+  flex: 1 1 100%;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  padding: 9px 11px;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  background: rgba(139, 92, 246, 0.05);
+}
+
+.social-preview-label {
+  color: var(--muted);
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.social-preview-value {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: #cbd5e1;
+  font-size: 0.78rem;
+}
+
+.social-preview-value > i {
+  flex: 0 0 auto;
+  color: var(--social-color, var(--primary-soft));
+  line-height: 1;
+}
+
+.social-preview-value code {
+  min-width: 0;
+  color: #e9d5ff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.74rem;
+  overflow-wrap: anywhere;
+}
+
+.social-platform-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.social-platform-cell > i {
+  flex: 0 0 auto;
+  color: var(--social-color, var(--primary-soft));
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.social-platform-cell select {
+  width: 100%;
+  min-width: 105px;
+}
+
+.social-username-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.social-row-url {
+  display: block;
+  color: var(--muted-2);
+  font-size: 0.64rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.social-links-table td {
+  vertical-align: middle;
+}
+
+.social-order-input {
+  max-width: 100px;
+}
+
+.social-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.52rem;
+  border-radius: 999px;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.social-status.is-active {
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  background: rgba(52, 211, 153, 0.12);
+  color: #86efac;
+}
+
+.social-status.is-inactive {
+  border: 1px solid var(--border);
+  background: rgba(148, 163, 184, 0.08);
+  color: var(--muted);
 }
 
 .color-picker {
@@ -2859,8 +3048,26 @@ code {
 
   .footer-inner {
     flex-direction: column;
-    gap: 4px;
+    gap: 12px;
     font-size: 0.82rem;
+  }
+
+  .footer-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .footer-social-link {
+    font-size: 0.8rem;
+  }
+
+  .social-row-url {
+    text-align: left;
+  }
+
+  .social-order-input {
+    max-width: none;
   }
 
   /* Legibilidade confortável no celular */

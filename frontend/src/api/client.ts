@@ -2,6 +2,7 @@ import type {
   ClubDto,
   ClubRankingDto,
   EvolutionRankingDto,
+  FooterSocialLinkDto,
   LoginResponse,
   MemberDetailDto,
   MemberDto,
@@ -9,6 +10,7 @@ import type {
   ScoreDto,
   SeasonDto,
   SeasonRankingDto,
+  SocialPlatform,
   TierDistributionDto
 } from './types'
 
@@ -132,5 +134,44 @@ export const api = {
     },
     tiers: (seasonId?: string | null) =>
       request<TierDistributionDto>(`/api/rankings/tiers${seasonQuery(seasonId)}`)
+  },
+
+  socialLinks: {
+    list: () => request<FooterSocialLinkDto[]>('/api/footer-social-links'),
+    listAll: (token: string) =>
+      request<FooterSocialLinkDto[]>('/api/footer-social-links/admin', {}, token),
+    create: (
+      input: { platform: SocialPlatform; username: string; displayOrder: number | null; isActive?: boolean },
+      token: string
+    ) =>
+      request<FooterSocialLinkDto>(
+        '/api/footer-social-links',
+        { method: 'POST', ...body(input) },
+        token
+      ),
+    update: (
+      id: string,
+      input: { platform: SocialPlatform; username: string; displayOrder: number | null; isActive: boolean },
+      token: string
+    ) =>
+      request<FooterSocialLinkDto>(
+        `/api/footer-social-links/${id}`,
+        { method: 'PUT', ...body(input) },
+        token
+      ),
+    setActive: (id: string, isActive: boolean, token: string) =>
+      request<FooterSocialLinkDto>(
+        `/api/footer-social-links/${id}/active`,
+        { method: 'PATCH', ...body({ isActive }) },
+        token
+      ),
+    reorder: (items: Array<{ id: string; displayOrder: number }>, token: string) =>
+      request<FooterSocialLinkDto[]>(
+        '/api/footer-social-links/reorder',
+        { method: 'PUT', ...body({ items }) },
+        token
+      ),
+    remove: (id: string, token: string) =>
+      request<void>(`/api/footer-social-links/${id}`, { method: 'DELETE' }, token)
   }
 }

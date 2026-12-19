@@ -10,6 +10,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public DbSet<Member> Members => Set<Member>();
     public DbSet<Season> Seasons => Set<Season>();
     public DbSet<MemberSeasonScore> Scores => Set<MemberSeasonScore>();
+    public DbSet<FooterSocialLink> FooterSocialLinks => Set<FooterSocialLink>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -65,6 +66,17 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
                 .WithMany(club => club.Scores)
                 .HasForeignKey(x => x.ClubId)
                 .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        modelBuilder.Entity<FooterSocialLink>(entity =>
+        {
+            entity.ToTable("footer_social_links");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.Platform).HasMaxLength(20).IsRequired();
+            entity.Property(x => x.Username).HasMaxLength(100).IsRequired();
+            entity.Property(x => x.DisplayOrder).HasDefaultValue(0);
+            entity.Property(x => x.IsActive).HasDefaultValue(true);
+            entity.HasIndex(x => new { x.IsActive, x.DisplayOrder });
         });
     }
 }

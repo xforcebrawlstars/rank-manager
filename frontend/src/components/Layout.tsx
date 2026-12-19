@@ -1,5 +1,8 @@
-import { useEffect } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
+import { api } from '../api/client'
+import type { FooterSocialLinkDto } from '../api/types'
+import { formatUsername, getSocialPlatformMeta } from '../lib/socialLinks'
 
 interface NavItem {
   to: string
@@ -16,9 +19,27 @@ const navItems: NavItem[] = [
 
 export function Layout() {
   const location = useLocation()
+  const [socialLinks, setSocialLinks] = useState<FooterSocialLinkDto[]>([])
 
   useEffect(() => {
     window.scrollTo(0, 0)
+  }, [location.pathname])
+
+  useEffect(() => {
+    let cancelled = false
+
+    api.socialLinks
+      .list()
+      .then(links => {
+        if (!cancelled) setSocialLinks(links)
+      })
+      .catch(() => {
+        if (!cancelled) setSocialLinks([])
+      })
+
+    return () => {
+      cancelled = true
+    }
   }, [location.pathname])
 
   return (
@@ -60,16 +81,40 @@ export function Layout() {
 
       <footer className="site-footer">
         <div className="container footer-inner">
-          <p>
-            X-Force <span className="muted">·</span> somente leitura
-          </p>
-          <p className="muted">
-            2020 · {new Date().getFullYear()}
-          </p>
+          <div className="footer-meta">
+            <p>
+              X-Force <span className="muted">·</span> somente leitura
+            </p>
+            <p className="muted">2020 · {new Date().getFullYear()}</p>
+          </div>
+
+          {socialLinks.length > 0 && (
+            <nav className="footer-social" aria-label="Redes sociais da liga">
+              <ul className="footer-social-list">
+                {socialLinks.map(link => {
+                  const meta = getSocialPlatformMeta(link.platform)
+                  const iconStyle = { '--social-color': meta.color } as CSSProperties
+
+                  return (
+                    <li key={link.id}>
+                      <a
+                        className="footer-social-link"
+                        href={link.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title={`${meta.label}: ${formatUsername(link.username)}`}
+                      >
+                        <i className={meta.icon} style={iconStyle} aria-hidden="true" />
+                        <span>{formatUsername(link.username)}</span>
+                      </a>
+                    </li>
+                  )
+                })}
+              </ul>
+            </nav>
+          )}
         </div>
       </footer>
     </div>
-
-
   )
 }
