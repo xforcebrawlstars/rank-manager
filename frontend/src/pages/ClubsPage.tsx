@@ -194,7 +194,7 @@ export function ClubsPage() {
 
                     {clubMembers.map(member => (
                       <Link key={member.id} to={`/membros/${member.id}`} className="club-member">
-                        <Avatar name={member.name} color={club.color} />
+                        <Avatar clubName={club.name} color={club.color} />
                         <span className="club-member-name">{member.name}</span>
                         <span className="club-member-meta">
                           {formatPoints(member.totalPoints)} pts

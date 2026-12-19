@@ -48,7 +48,6 @@ builder.Services.AddScoped<RankingService>();
 builder.Services.AddScoped<MemberService>();
 builder.Services.AddScoped<AdminAuthService>();
 builder.Services.AddScoped<SeedService>();
-builder.Services.AddSingleton<ClubColorStore>();
 
 // ---------------------------------------------------------------------------
 // Autenticação JWT (admin)

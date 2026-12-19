@@ -1,8 +1,8 @@
 namespace ClubeManager.Api.Domain;
 
 /// <summary>
-/// Cor hexadecimal de clube no formato #rrggbb. A cor é armazenada fora do
-/// esquema do banco para permitir personalização sem migrations.
+/// Cor hexadecimal de clube no formato #rrggbb, usada no círculo de perfil
+/// dos membros para identificar visualmente o clube atual.
 /// </summary>
 public static class ClubColor
 {
@@ -30,4 +30,8 @@ public static class ClubColor
         normalized = value.ToLowerInvariant();
         return true;
     }
+
+    /// <summary>Retorna uma cor hexadecimal válida, aplicando o padrão seguro quando vazia ou inválida.</summary>
+    public static string Resolve(string? raw) =>
+        TryNormalize(raw, out var normalized) ? normalized ?? Default : Default;
 }

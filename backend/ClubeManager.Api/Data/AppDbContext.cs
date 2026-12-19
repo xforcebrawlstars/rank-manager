@@ -1,3 +1,4 @@
+using ClubeManager.Api.Domain;
 using ClubeManager.Api.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 
@@ -17,6 +18,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             entity.ToTable("clubs");
             entity.HasKey(x => x.Id);
             entity.Property(x => x.Name).HasMaxLength(100).IsRequired();
+            entity.Property(x => x.Color).HasMaxLength(7).HasDefaultValue(ClubColor.Default);
             entity.HasIndex(x => x.Name).IsUnique();
         });
 

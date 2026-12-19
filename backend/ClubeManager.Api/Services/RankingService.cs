@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ClubeManager.Api.Services;
 
-public class RankingService(AppDbContext db, ClubColorStore clubColors)
+public class RankingService(AppDbContext db)
 {
     public async Task<IReadOnlyList<SeasonDto>> GetSeasonsAsync(CancellationToken ct = default)
     {
@@ -79,7 +79,7 @@ public class RankingService(AppDbContext db, ClubColorStore clubColors)
                 hasPrevious ? RankCalculator.GetPointsTrend(previousPoints, score.Points) : null,
                 hasPrevious ? RankCalculator.GetName(previousPoints) : null,
                 hasPrevious ? RankCalculator.GetTierChange(previousPoints, score.Points) : null,
-                clubColors.Get(score.Member.CurrentClubId));
+                ClubColor.Resolve(score.Member.CurrentClub.Color));
         }).ToList();
 
         var totalPoints = scores.Sum(s => (long)s.Points);
@@ -132,7 +132,7 @@ public class RankingService(AppDbContext db, ClubColorStore clubColors)
                 best.Season.Name,
                 last.Points,
                 RankCalculator.GetName(last.Points),
-                clubColors.Get(member.CurrentClubId)));
+                ClubColor.Resolve(member.CurrentClub.Color)));
         }
 
         return items
@@ -205,7 +205,7 @@ public class RankingService(AppDbContext db, ClubColorStore clubColors)
                     participations,
                     averagePoints,
                     RankCalculator.GetName(averagePoints),
-                    clubColors.Get(club.Id));
+                    ClubColor.Resolve(club.Color));
             })
             .OrderByDescending(x => x.TotalPoints)
             .ThenBy(x => x.ClubName, StringComparer.OrdinalIgnoreCase)
@@ -339,7 +339,7 @@ public class RankingService(AppDbContext db, ClubColorStore clubColors)
                     delta,
                     RankCalculator.GetPointsTrend(basePoints, score.Points),
                     RankCalculator.GetTierChange(basePoints, score.Points),
-                    clubColors.Get(score.Member.CurrentClubId));
+                    ClubColor.Resolve(score.Member.CurrentClub.Color));
             })
             .OrderByDescending(e => e.DeltaPoints)
             .ThenByDescending(e => e.Points)

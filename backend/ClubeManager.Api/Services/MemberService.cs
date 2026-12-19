@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ClubeManager.Api.Services;
 
-public class MemberService(AppDbContext db, ClubColorStore clubColors)
+public class MemberService(AppDbContext db)
 {
     public async Task<IReadOnlyList<MemberDto>> ListAsync(Guid? clubId, string? search, CancellationToken ct = default)
     {
@@ -98,6 +98,6 @@ public class MemberService(AppDbContext db, ClubColorStore clubColors)
             ordered.Sum(s => (long)s.Points),
             last?.Points,
             last is null ? null : RankCalculator.GetName(last.Points),
-            clubColors.Get(member.CurrentClubId));
+            ClubColor.Resolve(member.CurrentClub.Color));
     }
 }

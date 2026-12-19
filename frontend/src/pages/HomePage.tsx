@@ -152,7 +152,7 @@ export function HomePage() {
                     className={`podium-card podium-${entry.position}`}
                   >
                     <span className="podium-rank">{entry.position}º</span>
-                    <Avatar name={entry.memberName} color={entry.clubColor} />
+                    <Avatar clubName={entry.clubName} color={entry.clubColor} />
                     <strong>{entry.memberName}</strong>
                     <span className="podium-club">{entry.clubName}</span>
                     <span className="podium-points">

@@ -67,7 +67,7 @@ export function MemberDetailPage() {
 
       <section className="profile-banner">
         <div className="profile-identity">
-          <Avatar name={member.name} color={member.currentClubColor} />
+          <Avatar clubName={member.currentClubName} color={member.currentClubColor} />
           <div>
             <span className="eyebrow">Clube atual</span>
             <h2>{member.currentClubName}</h2>

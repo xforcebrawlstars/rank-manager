@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import { formatSigned, initials } from '../lib/format'
+import { formatSigned } from '../lib/format'
 import { getAvatarPalette } from '../lib/clubColor'
 import { tierClass } from '../lib/patente'
 
@@ -53,24 +53,30 @@ export function PositionBadge({ position }: { position: number }) {
   return <span className="position">{position}</span>
 }
 
-export function Avatar({ name, color }: { name: string; color?: string | null }) {
+export function Avatar({
+  clubName,
+  color
+}: {
+  clubName?: string | null
+  color?: string | null
+}) {
   const palette = getAvatarPalette(color)
   const style = palette
     ? ({
         '--avatar-bg': palette.background,
         '--avatar-border': palette.border,
-        '--avatar-fg': palette.foreground,
         '--avatar-glow': palette.glow
       } as CSSProperties)
     : undefined
+  const label = clubName?.trim() || 'Sem clube'
 
   return (
     <span
       className={`avatar${palette ? ' avatar-club' : ''}`}
       style={style}
-      aria-hidden="true"
-    >
-      {initials(name)}
-    </span>
+      title={label}
+      role="img"
+      aria-label={`Clube: ${label}`}
+    />
   )
 }

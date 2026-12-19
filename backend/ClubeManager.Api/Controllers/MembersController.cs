@@ -1,5 +1,6 @@
 using ClubeManager.Api.Contracts;
 using ClubeManager.Api.Data;
+using ClubeManager.Api.Domain;
 using ClubeManager.Api.Domain.Entities;
 using ClubeManager.Api.Services;
 using Microsoft.AspNetCore.Authorization;
@@ -10,10 +11,7 @@ namespace ClubeManager.Api.Controllers;
 
 [ApiController]
 [Route("api/members")]
-public class MembersController(
-    AppDbContext db,
-    MemberService memberService,
-    ClubColorStore clubColors) : ControllerBase
+public class MembersController(AppDbContext db, MemberService memberService) : ControllerBase
 {
     [HttpGet]
     public async Task<ActionResult<IReadOnlyList<MemberDto>>> GetAll(
@@ -69,7 +67,7 @@ public class MembersController(
             0,
             null,
             null,
-            clubColors.Get(club.Id));
+            ClubColor.Resolve(club.Color));
         return CreatedAtAction(nameof(GetById), new { id = member.Id }, dto);
     }
 

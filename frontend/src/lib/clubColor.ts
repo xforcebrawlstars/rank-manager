@@ -91,7 +91,6 @@ export function contrastForeground(value: string | null | undefined): string {
 export interface AvatarPalette {
   background: string
   border: string
-  foreground: string
   glow: string
 }
 
@@ -107,7 +106,6 @@ export function getAvatarPalette(color?: string | null): AvatarPalette | null {
   return {
     background: `linear-gradient(140deg, ${toHex(start)}, ${toHex(end)})`,
     border: toHex(border),
-    foreground: contrastForeground(toHex(rgb)),
     glow: `${glow}73`
   }
 }
