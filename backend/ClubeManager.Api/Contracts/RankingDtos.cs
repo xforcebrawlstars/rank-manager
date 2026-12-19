@@ -12,7 +12,8 @@ public record SeasonRankingEntryDto(
     int? DeltaPoints,
     string? PointsTrend,
     string? PreviousPatente,
-    string? TierChange);
+    string? TierChange,
+    string? ClubColor = null);
 
 public record SeasonRankingDto(
     SeasonDto Season,
@@ -34,7 +35,8 @@ public record OverallRankingEntryDto(
     int BestSeasonPoints,
     string BestSeasonName,
     int LastSeasonPoints,
-    string? CurrentPatente);
+    string? CurrentPatente,
+    string? CurrentClubColor = null);
 
 public record ClubRankingEntryDto(
     int Position,
@@ -43,7 +45,8 @@ public record ClubRankingEntryDto(
     long TotalPoints,
     int ScoredParticipations,
     int AveragePoints,
-    string RankName);
+    string RankName,
+    string? ClubColor = null);
 
 public record ClubRankingDto(
     Guid? SeasonId,
@@ -68,7 +71,8 @@ public record EvolutionEntryDto(
     string PreviousPatente,
     int DeltaPoints,
     string PointsTrend,
-    string TierChange);
+    string TierChange,
+    string? ClubColor = null);
 
 public record EvolutionRankingDto(
     SeasonDto? Season,

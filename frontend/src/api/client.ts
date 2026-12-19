@@ -67,10 +67,10 @@ export const api = {
 
   clubs: {
     list: () => request<ClubDto[]>('/api/clubs'),
-    create: (name: string, token: string) =>
-      request<ClubDto>('/api/clubs', { method: 'POST', ...body({ name }) }, token),
-    update: (id: string, name: string, token: string) =>
-      request<ClubDto>(`/api/clubs/${id}`, { method: 'PUT', ...body({ name }) }, token),
+    create: (name: string, color: string | null, token: string) =>
+      request<ClubDto>('/api/clubs', { method: 'POST', ...body({ name, color }) }, token),
+    update: (id: string, name: string, color: string | null, token: string) =>
+      request<ClubDto>(`/api/clubs/${id}`, { method: 'PUT', ...body({ name, color }) }, token),
     remove: (id: string, token: string) =>
       request<void>(`/api/clubs/${id}`, { method: 'DELETE' }, token)
   },

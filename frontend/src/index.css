@@ -922,6 +922,13 @@ h3 {
   letter-spacing: 0.02em;
 }
 
+.avatar-club {
+  border-color: var(--avatar-border);
+  background: var(--avatar-bg);
+  color: var(--avatar-fg);
+  box-shadow: 0 4px 12px -7px var(--avatar-glow);
+}
+
 .table-link {
   font-weight: 600;
 }
@@ -1453,6 +1460,140 @@ select {
   padding: 0.42rem 0.55rem;
   border-radius: 8px;
   font-size: 0.82rem;
+}
+
+.color-field {
+  flex: 0 1 310px;
+  min-width: 230px;
+}
+
+.color-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.color-picker-main {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.color-input {
+  width: 44px;
+  height: 36px;
+  padding: 2px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  cursor: pointer;
+}
+
+.color-input::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.color-input::-webkit-color-swatch {
+  border: 0;
+  border-radius: 7px;
+}
+
+.color-input::-moz-color-swatch {
+  border: 0;
+  border-radius: 7px;
+}
+
+.color-picker-value {
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.color-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.color-swatch {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 50%;
+  background: var(--swatch);
+  color: var(--swatch-fg);
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.color-swatch i {
+  font-size: 0.52rem;
+  opacity: 0;
+  transition: opacity 0.14s ease;
+}
+
+.color-swatch:hover {
+  transform: scale(1.1);
+}
+
+.color-swatch.is-selected {
+  box-shadow: 0 0 0 2px #0d1221, 0 0 0 4px var(--swatch);
+  transform: scale(1.04);
+}
+
+.color-swatch.is-selected i {
+  opacity: 1;
+}
+
+.club-name-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.club-name-cell strong {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.club-color-dot {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+}
+
+.club-color-dot.is-default {
+  background: linear-gradient(140deg, #8b5cf6, #22d3ee);
+}
+
+.club-color-caption {
+  display: block;
+  margin-top: 1px;
+  color: var(--muted-2);
+  font-size: 0.64rem;
+  letter-spacing: 0.03em;
+}
+
+.club-edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.edit-color-field {
+  flex: none;
+  min-width: 0;
+  max-width: 310px;
 }
 
 .score-input {
@@ -3222,6 +3363,18 @@ code {
 
   .compare-season-table td.compare-result-cell .round-result {
     max-width: 100%;
+  }
+
+  .color-field,
+  .edit-color-field {
+    flex: 1 1 100%;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+  }
+
+  .club-edit-form .field {
+    min-width: 0;
   }
 }
 

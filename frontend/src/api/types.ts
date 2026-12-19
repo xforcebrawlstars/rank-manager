@@ -9,6 +9,7 @@ export interface ClubDto {
   name: string
   memberCount: number
   totalPoints: number
+  color: string | null
 }
 
 export interface MemberDto {
@@ -21,6 +22,7 @@ export interface MemberDto {
   totalPoints: number
   lastSeasonPoints: number | null
   lastPatente: string | null
+  currentClubColor: string | null
 }
 
 export interface MemberHistoryEntryDto {
@@ -75,6 +77,7 @@ export interface SeasonRankingEntryDto {
   pointsTrend: string | null
   previousPatente: string | null
   tierChange: string | null
+  clubColor: string | null
 }
 
 export interface SeasonRankingDto {
@@ -101,6 +104,7 @@ export interface OverallRankingEntryDto {
   bestSeasonName: string
   lastSeasonPoints: number
   currentPatente: string | null
+  currentClubColor: string | null
 }
 
 export interface ClubRankingEntryDto {
@@ -112,6 +116,7 @@ export interface ClubRankingEntryDto {
   scoredParticipations: number
   averagePoints: number
   rankName: string
+  clubColor: string | null
   /** Compatibilidade defensiva com respostas antigas da API. */
   scoredMembersCount?: number
   scoredMembers?: number
@@ -147,6 +152,7 @@ export interface EvolutionEntryDto {
   deltaPoints: number
   pointsTrend: string
   tierChange: string
+  clubColor: string | null
 }
 
 export interface EvolutionRankingDto {

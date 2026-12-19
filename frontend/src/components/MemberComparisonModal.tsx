@@ -111,7 +111,7 @@ function MemberSummaryCard({
       }`}
     >
       <div className="compare-member-head">
-        <Avatar name={stats.member.name} />
+        <Avatar name={stats.member.name} color={stats.member.currentClubColor} />
         <div className="compare-member-identity">
           <span className="eyebrow">{label}</span>
           <strong>{stats.member.name}</strong>

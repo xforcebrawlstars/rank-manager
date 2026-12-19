@@ -1,4 +1,6 @@
+import type { CSSProperties } from 'react'
 import { formatSigned, initials } from '../lib/format'
+import { getAvatarPalette } from '../lib/clubColor'
 import { tierClass } from '../lib/patente'
 
 export function PatenteBadge({
@@ -51,9 +53,23 @@ export function PositionBadge({ position }: { position: number }) {
   return <span className="position">{position}</span>
 }
 
-export function Avatar({ name }: { name: string }) {
+export function Avatar({ name, color }: { name: string; color?: string | null }) {
+  const palette = getAvatarPalette(color)
+  const style = palette
+    ? ({
+        '--avatar-bg': palette.background,
+        '--avatar-border': palette.border,
+        '--avatar-fg': palette.foreground,
+        '--avatar-glow': palette.glow
+      } as CSSProperties)
+    : undefined
+
   return (
-    <span className="avatar" aria-hidden="true">
+    <span
+      className={`avatar${palette ? ' avatar-club' : ''}`}
+      style={style}
+      aria-hidden="true"
+    >
       {initials(name)}
     </span>
   )

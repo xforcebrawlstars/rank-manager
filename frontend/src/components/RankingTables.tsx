@@ -53,7 +53,7 @@ export function SeasonRankingTable({
               </td>
               <td className="cell-primary" data-label="">
                 <div className="member-cell">
-                  <Avatar name={entry.memberName} />
+                  <Avatar name={entry.memberName} color={entry.clubColor} />
                   <Link className="table-link" to={`/membros/${entry.memberId}`}>
                     {entry.memberName}
                   </Link>
@@ -128,7 +128,7 @@ export function EvolutionTable({
                 </td>
                 <td className="cell-primary" data-label="">
                   <div className="member-cell">
-                    <Avatar name={entry.memberName} />
+                    <Avatar name={entry.memberName} color={entry.clubColor} />
                     <Link className="table-link" to={`/membros/${entry.memberId}`}>
                       {entry.memberName}
                     </Link>
@@ -203,7 +203,7 @@ export function OverallRankingTable({
               </td>
               <td className="cell-primary" data-label="">
                 <div className="member-cell">
-                  <Avatar name={entry.memberName} />
+                  <Avatar name={entry.memberName} color={entry.currentClubColor} />
                   <Link className="table-link" to={`/membros/${entry.memberId}`}>
                     {entry.memberName}
                   </Link>

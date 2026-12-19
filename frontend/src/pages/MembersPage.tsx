@@ -136,7 +136,7 @@ export function MembersPage() {
                   <tr key={member.id}>
                     <td className="cell-primary" data-label="">
                       <div className="member-cell">
-                        <Avatar name={member.name} />
+                        <Avatar name={member.name} color={member.currentClubColor} />
                         <Link className="table-link" to={`/membros/${member.id}`}>
                           {member.name}
                         </Link>

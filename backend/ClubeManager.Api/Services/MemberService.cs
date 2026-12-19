@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ClubeManager.Api.Services;
 
-public class MemberService(AppDbContext db)
+public class MemberService(AppDbContext db, ClubColorStore clubColors)
 {
     public async Task<IReadOnlyList<MemberDto>> ListAsync(Guid? clubId, string? search, CancellationToken ct = default)
     {
@@ -83,7 +83,7 @@ public class MemberService(AppDbContext db)
         return new MemberDetailDto(Map(member, ordered), history);
     }
 
-    public static MemberDto Map(Member member, IReadOnlyCollection<MemberSeasonScore> scores)
+    private MemberDto Map(Member member, IReadOnlyCollection<MemberSeasonScore> scores)
     {
         var ordered = scores.OrderBy(s => s.Season.Number).ToList();
         var last = ordered.LastOrDefault();
@@ -97,6 +97,7 @@ public class MemberService(AppDbContext db)
             ordered.Count,
             ordered.Sum(s => (long)s.Points),
             last?.Points,
-            last is null ? null : RankCalculator.GetName(last.Points));
+            last is null ? null : RankCalculator.GetName(last.Points),
+            clubColors.Get(member.CurrentClubId));
     }
 }

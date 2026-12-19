@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ClubeManager.Api.Services;
 
-public class RankingService(AppDbContext db)
+public class RankingService(AppDbContext db, ClubColorStore clubColors)
 {
     public async Task<IReadOnlyList<SeasonDto>> GetSeasonsAsync(CancellationToken ct = default)
     {
@@ -78,7 +78,8 @@ public class RankingService(AppDbContext db)
                 delta,
                 hasPrevious ? RankCalculator.GetPointsTrend(previousPoints, score.Points) : null,
                 hasPrevious ? RankCalculator.GetName(previousPoints) : null,
-                hasPrevious ? RankCalculator.GetTierChange(previousPoints, score.Points) : null);
+                hasPrevious ? RankCalculator.GetTierChange(previousPoints, score.Points) : null,
+                clubColors.Get(score.Member.CurrentClubId));
         }).ToList();
 
         var totalPoints = scores.Sum(s => (long)s.Points);
@@ -130,7 +131,8 @@ public class RankingService(AppDbContext db)
                 best.Points,
                 best.Season.Name,
                 last.Points,
-                RankCalculator.GetName(last.Points)));
+                RankCalculator.GetName(last.Points),
+                clubColors.Get(member.CurrentClubId)));
         }
 
         return items
@@ -202,7 +204,8 @@ public class RankingService(AppDbContext db)
                     totalPoints,
                     participations,
                     averagePoints,
-                    RankCalculator.GetName(averagePoints));
+                    RankCalculator.GetName(averagePoints),
+                    clubColors.Get(club.Id));
             })
             .OrderByDescending(x => x.TotalPoints)
             .ThenBy(x => x.ClubName, StringComparer.OrdinalIgnoreCase)
@@ -335,7 +338,8 @@ public class RankingService(AppDbContext db)
                     RankCalculator.GetName(basePoints),
                     delta,
                     RankCalculator.GetPointsTrend(basePoints, score.Points),
-                    RankCalculator.GetTierChange(basePoints, score.Points));
+                    RankCalculator.GetTierChange(basePoints, score.Points),
+                    clubColors.Get(score.Member.CurrentClubId));
             })
             .OrderByDescending(e => e.DeltaPoints)
             .ThenByDescending(e => e.Points)

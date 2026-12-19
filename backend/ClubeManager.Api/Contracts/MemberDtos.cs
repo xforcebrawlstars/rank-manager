@@ -9,7 +9,8 @@ public record MemberDto(
     int SeasonsPlayed,
     long TotalPoints,
     int? LastSeasonPoints,
-    string? LastPatente);
+    string? LastPatente,
+    string? CurrentClubColor = null);
 
 public record CreateMemberRequest(string? Name, Guid ClubId);
 

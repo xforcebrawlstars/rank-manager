@@ -1,8 +1,67 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useState, type CSSProperties, type FormEvent } from 'react'
 import { api } from '../api/client'
 import type { ClubDto } from '../api/types'
 import { Alert, EmptyState, LoadingState } from '../components/States'
+import {
+  CLUB_COLOR_PRESETS,
+  DEFAULT_CLUB_COLOR,
+  contrastForeground,
+  normalizeClubColor
+} from '../lib/clubColor'
 import { formatPoints } from '../lib/format'
+
+function ClubColorPicker({
+  value,
+  onChange,
+  label
+}: {
+  value: string
+  onChange: (value: string) => void
+  label: string
+}) {
+  const normalized = normalizeClubColor(value) ?? DEFAULT_CLUB_COLOR
+
+  return (
+    <div className="color-picker">
+      <div className="color-picker-main">
+        <input
+          type="color"
+          className="color-input"
+          value={normalized}
+          onChange={event => onChange(event.target.value)}
+          aria-label={label}
+          title={label}
+        />
+        <span className="color-picker-value">{normalized.toUpperCase()}</span>
+      </div>
+
+      <div className="color-swatches" role="group" aria-label={`${label}: sugestões`}>
+        {CLUB_COLOR_PRESETS.map(preset => {
+          const selected = normalized === preset.value
+          const swatchStyle = {
+            '--swatch': preset.value,
+            '--swatch-fg': contrastForeground(preset.value)
+          } as CSSProperties
+
+          return (
+            <button
+              key={preset.value}
+              type="button"
+              className={`color-swatch${selected ? ' is-selected' : ''}`}
+              style={swatchStyle}
+              onClick={() => onChange(preset.value)}
+              aria-label={`Usar cor ${preset.label}`}
+              aria-pressed={selected}
+              title={preset.label}
+            >
+              <i className="fa-solid fa-check" aria-hidden="true" />
+            </button>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
 
 export function AdminClubs({ token }: { token: string }) {
   const [clubs, setClubs] = useState<ClubDto[]>([])
@@ -10,9 +69,11 @@ export function AdminClubs({ token }: { token: string }) {
   const [error, setError] = useState<string | null>(null)
   const [success, setSuccess] = useState<string | null>(null)
   const [newName, setNewName] = useState('')
+  const [newColor, setNewColor] = useState(DEFAULT_CLUB_COLOR)
   const [busy, setBusy] = useState(false)
   const [editingId, setEditingId] = useState<string | null>(null)
   const [editingName, setEditingName] = useState('')
+  const [editingColor, setEditingColor] = useState(DEFAULT_CLUB_COLOR)
 
   async function load(showSpinner = true) {
     if (showSpinner) setLoading(true)
@@ -39,8 +100,9 @@ export function AdminClubs({ token }: { token: string }) {
     setSuccess(null)
 
     try {
-      await api.clubs.create(newName.trim(), token)
+      await api.clubs.create(newName.trim(), newColor, token)
       setNewName('')
+      setNewColor(DEFAULT_CLUB_COLOR)
       setSuccess('Clube criado com sucesso.')
       await load(false)
     } catch (reason) {
@@ -53,6 +115,7 @@ export function AdminClubs({ token }: { token: string }) {
   function startEditing(club: ClubDto) {
     setEditingId(club.id)
     setEditingName(club.name)
+    setEditingColor(normalizeClubColor(club.color) ?? DEFAULT_CLUB_COLOR)
     setError(null)
     setSuccess(null)
   }
@@ -65,7 +128,7 @@ export function AdminClubs({ token }: { token: string }) {
     setSuccess(null)
 
     try {
-      await api.clubs.update(clubId, editingName.trim(), token)
+      await api.clubs.update(clubId, editingName.trim(), editingColor, token)
       setEditingId(null)
       setSuccess('Clube atualizado.')
       await load(false)
@@ -99,7 +162,9 @@ export function AdminClubs({ token }: { token: string }) {
       <div className="admin-panel-heading">
         <div>
           <h2>Clubes</h2>
-          <p className="section-subtitle">Cadastre e renomeie os clubes da liga.</p>
+          <p className="section-subtitle">
+            Cadastre, renomeie e escolha a cor de cada clube. A cor aparece no círculo de iniciais dos membros.
+          </p>
         </div>
       </div>
 
@@ -117,6 +182,16 @@ export function AdminClubs({ token }: { token: string }) {
             placeholder="Ex.: Leões da Arena"
           />
         </label>
+
+        <div className="field color-field">
+          <span>Cor do clube</span>
+          <ClubColorPicker
+            value={newColor}
+            onChange={setNewColor}
+            label="Cor do novo clube"
+          />
+        </div>
+
         <button type="submit" className="btn btn-primary" disabled={busy || !newName.trim()}>
           Adicionar clube
         </button>
@@ -138,68 +213,99 @@ export function AdminClubs({ token }: { token: string }) {
               </tr>
             </thead>
             <tbody>
-              {clubs.map(club => (
-                <tr key={club.id}>
-                  <td className="cell-primary" data-label="">
-                    {editingId === club.id ? (
-                      <input
-                        className="inline-input"
-                        value={editingName}
-                        onChange={event => setEditingName(event.target.value)}
-                        maxLength={100}
-                        autoFocus
-                      />
-                    ) : (
-                      <strong>{club.name}</strong>
-                    )}
-                  </td>
-                  <td className="num" data-label="Membros atuais">{club.memberCount}</td>
-                  <td className="num" data-label="Pontos">{formatPoints(club.totalPoints)}</td>
-                  <td className="cell-actions" data-label="">
-                    <div className="row-actions">
+              {clubs.map(club => {
+                const clubColor = normalizeClubColor(club.color)
+
+                return (
+                  <tr key={club.id}>
+                    <td className="cell-primary club-edit-cell" data-label="">
                       {editingId === club.id ? (
-                        <>
-                          <button
-                            type="button"
-                            className="btn btn-primary btn-xs"
-                            onClick={() => void saveEditing(club.id)}
-                            disabled={busy || !editingName.trim()}
-                          >
-                            Salvar
-                          </button>
-                          <button
-                            type="button"
-                            className="btn btn-ghost btn-xs"
-                            onClick={() => setEditingId(null)}
-                            disabled={busy}
-                          >
-                            Cancelar
-                          </button>
-                        </>
+                        <div className="club-edit-form">
+                          <label className="field">
+                            <span>Nome do clube</span>
+                            <input
+                              className="inline-input"
+                              value={editingName}
+                              onChange={event => setEditingName(event.target.value)}
+                              maxLength={100}
+                              autoFocus
+                              aria-label={`Nome do clube ${club.name}`}
+                            />
+                          </label>
+
+                          <div className="field color-field edit-color-field">
+                            <span>Cor do clube</span>
+                            <ClubColorPicker
+                              value={editingColor}
+                              onChange={setEditingColor}
+                              label={`Cor do clube ${club.name}`}
+                            />
+                          </div>
+                        </div>
                       ) : (
-                        <>
-                          <button
-                            type="button"
-                            className="btn btn-ghost btn-xs"
-                            onClick={() => startEditing(club)}
-                            disabled={busy}
-                          >
-                            Editar
-                          </button>
-                          <button
-                            type="button"
-                            className="btn btn-danger btn-xs"
-                            onClick={() => void removeClub(club)}
-                            disabled={busy}
-                          >
-                            Excluir
-                          </button>
-                        </>
+                        <div className="club-name-cell">
+                          <span
+                            className={`club-color-dot${clubColor ? '' : ' is-default'}`}
+                            style={clubColor ? { background: clubColor } : undefined}
+                            aria-hidden="true"
+                          />
+                          <div>
+                            <strong>{club.name}</strong>
+                            <span className="club-color-caption">
+                              {clubColor ? `Cor ${clubColor.toUpperCase()}` : 'Cor padrão'}
+                            </span>
+                          </div>
+                        </div>
                       )}
-                    </div>
-                  </td>
-                </tr>
-              ))}
+                    </td>
+                    <td className="num" data-label="Membros atuais">{club.memberCount}</td>
+                    <td className="num" data-label="Pontos">{formatPoints(club.totalPoints)}</td>
+                    <td className="cell-actions" data-label="">
+                      <div className="row-actions">
+                        {editingId === club.id ? (
+                          <>
+                            <button
+                              type="button"
+                              className="btn btn-primary btn-xs"
+                              onClick={() => void saveEditing(club.id)}
+                              disabled={busy || !editingName.trim()}
+                            >
+                              Salvar
+                            </button>
+                            <button
+                              type="button"
+                              className="btn btn-ghost btn-xs"
+                              onClick={() => setEditingId(null)}
+                              disabled={busy}
+                            >
+                              Cancelar
+                            </button>
+                          </>
+                        ) : (
+                          <>
+                            <button
+                              type="button"
+                              className="btn btn-ghost btn-xs"
+                              onClick={() => startEditing(club)}
+                              disabled={busy}
+                            >
+                              Editar
+                            </button>
+                            <button
+                              type="button"
+                              className="btn btn-danger btn-xs"
+                              onClick={() => void removeClub(club)}
+                              disabled={busy}
+                            >
+                              Excluir
+                            </button>
+                          </>
+                        )}
+                      </div>
+                    </td>
+                  </tr>
+                )
+              })}
             </tbody>
           </table>
         </div>

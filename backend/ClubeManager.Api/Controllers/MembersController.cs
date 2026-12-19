@@ -10,7 +10,10 @@ namespace ClubeManager.Api.Controllers;
 
 [ApiController]
 [Route("api/members")]
-public class MembersController(AppDbContext db, MemberService memberService) : ControllerBase
+public class MembersController(
+    AppDbContext db,
+    MemberService memberService,
+    ClubColorStore clubColors) : ControllerBase
 {
     [HttpGet]
     public async Task<ActionResult<IReadOnlyList<MemberDto>>> GetAll(
@@ -56,7 +59,17 @@ public class MembersController(AppDbContext db, MemberService memberService) : C
         db.Members.Add(member);
         await db.SaveChangesAsync(ct);
 
-        var dto = new MemberDto(member.Id, member.Name, club.Id, club.Name, member.CreatedAt, 0, 0, null, null);
+        var dto = new MemberDto(
+            member.Id,
+            member.Name,
+            club.Id,
+            club.Name,
+            member.CreatedAt,
+            0,
+            0,
+            null,
+            null,
+            clubColors.Get(club.Id));
         return CreatedAtAction(nameof(GetById), new { id = member.Id }, dto);
     }
 
