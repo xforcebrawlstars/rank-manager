@@ -70,8 +70,24 @@ export function EvolutionComparison({
     setBaseSeasonId(previous?.id ?? '')
   }, [sortedSeasons, defaultComparedSeasonId])
 
+  const baseSeason = sortedSeasons.find(season => season.id === baseSeasonId) ?? null
+  const comparedSeason = sortedSeasons.find(season => season.id === comparedSeasonId) ?? null
+  const hasPair = Boolean(baseSeason && comparedSeason && baseSeason.number < comparedSeason.number)
+  const waitingForDefaultPair =
+    sortedSeasons.length >= 2 && !comparedSeasonId && !error
+
+  const hasBaseOption = Boolean(
+    comparedSeason && sortedSeasons.some(season => season.number < comparedSeason.number)
+  )
+  const hasComparedOption = baseSeason
+    ? sortedSeasons.some(season => season.number > baseSeason.number)
+    : sortedSeasons.some(season => findPreviousSeason(sortedSeasons, season) !== null)
+
   useEffect(() => {
-    if (!baseSeasonId || !comparedSeasonId) {
+    const base = sortedSeasons.find(season => season.id === baseSeasonId)
+    const compared = sortedSeasons.find(season => season.id === comparedSeasonId)
+
+    if (!base || !compared || base.number >= compared.number) {
       setEvolution(null)
       setError(null)
       setLoading(false)
@@ -83,7 +99,7 @@ export function EvolutionComparison({
     setError(null)
 
     api.rankings
-      .evolution({ baseSeasonId, comparedSeasonId })
+      .evolution({ baseSeasonId: base.id, comparedSeasonId: compared.id })
       .then(result => {
         if (active) setEvolution(result)
       })
@@ -103,39 +119,41 @@ export function EvolutionComparison({
     return () => {
       active = false
     }
-  }, [baseSeasonId, comparedSeasonId, reloadKey])
+  }, [baseSeasonId, comparedSeasonId, sortedSeasons, reloadKey])
 
-  function handleBaseChange(nextId: string) {
-    setBaseSeasonId(nextId)
+  function handleBaseChange(nextBaseId: string) {
+    const nextBase = sortedSeasons.find(season => season.id === nextBaseId)
+    if (!nextBase) return
 
-    if (nextId === comparedSeasonId) {
-      const target = sortedSeasons.find(season => season.id === nextId)
-      const alternative = target
-        ? findNextSeason(sortedSeasons, target) ?? findPreviousSeason(sortedSeasons, target)
-        : null
-
-      if (alternative) setComparedSeasonId(alternative.id)
+    const currentCompared = sortedSeasons.find(season => season.id === comparedSeasonId)
+    if (currentCompared && nextBase.number < currentCompared.number) {
+      setBaseSeasonId(nextBase.id)
+      return
     }
+
+    const nextCompared = findNextSeason(sortedSeasons, nextBase)
+    if (!nextCompared) return
+
+    setBaseSeasonId(nextBase.id)
+    setComparedSeasonId(nextCompared.id)
   }
 
-  function handleComparedChange(nextId: string) {
-    setComparedSeasonId(nextId)
+  function handleComparedChange(nextComparedId: string) {
+    const nextCompared = sortedSeasons.find(season => season.id === nextComparedId)
+    if (!nextCompared) return
 
-    if (nextId === baseSeasonId) {
-      const target = sortedSeasons.find(season => season.id === nextId)
-      const alternative = target
-        ? findPreviousSeason(sortedSeasons, target) ?? findNextSeason(sortedSeasons, target)
-        : null
-
-      if (alternative) setBaseSeasonId(alternative.id)
+    const currentBase = sortedSeasons.find(season => season.id === baseSeasonId)
+    if (currentBase && currentBase.number < nextCompared.number) {
+      setComparedSeasonId(nextCompared.id)
+      return
     }
-  }
 
-  const baseSeason = sortedSeasons.find(season => season.id === baseSeasonId) ?? null
-  const comparedSeason = sortedSeasons.find(season => season.id === comparedSeasonId) ?? null
-  const hasPair = Boolean(baseSeason && comparedSeason)
-  const waitingForDefaultPair =
-    sortedSeasons.length >= 2 && (!baseSeasonId || !comparedSeasonId) && !error
+    const nextBase = findPreviousSeason(sortedSeasons, nextCompared)
+    if (!nextBase) return
+
+    setComparedSeasonId(nextCompared.id)
+    setBaseSeasonId(nextBase.id)
+  }
 
   return (
     <div className="evolution-comparison">
@@ -148,11 +166,23 @@ export function EvolutionComparison({
             <select
               value={baseSeasonId}
               onChange={event => handleBaseChange(event.target.value)}
-              disabled={sortedSeasons.length < 2}
+              disabled={!hasBaseOption}
             >
-              {sortedSeasons.length < 2 && <option value="">Sem temporada anterior</option>}
+              {!baseSeason && (
+                <option value="" disabled>
+                  {comparedSeason ? 'Sem temporada anterior' : 'Selecione uma temporada'}
+                </option>
+              )}
               {sortedSeasons.map(season => (
-                <option key={season.id} value={season.id}>
+                <option
+                  key={season.id}
+                  value={season.id}
+                  disabled={
+                    comparedSeason
+                      ? season.number >= comparedSeason.number
+                      : !findNextSeason(sortedSeasons, season)
+                  }
+                >
                   T{season.number} — {season.name}
                 </option>
               ))}
@@ -170,9 +200,23 @@ export function EvolutionComparison({
             <select
               value={comparedSeasonId}
               onChange={event => handleComparedChange(event.target.value)}
+              disabled={!hasComparedOption}
             >
+              {!comparedSeason && (
+                <option value="" disabled>
+                  Selecione uma temporada
+                </option>
+              )}
               {sortedSeasons.map(season => (
-                <option key={season.id} value={season.id}>
+                <option
+                  key={season.id}
+                  value={season.id}
+                  disabled={
+                    baseSeason
+                      ? season.number <= baseSeason.number
+                      : !findPreviousSeason(sortedSeasons, season)
+                  }
+                >
                   T{season.number} — {season.name}
                 </option>
               ))}
@@ -194,7 +238,7 @@ export function EvolutionComparison({
         <LoadingState label="Calculando evolução…" />
       ) : (
         <EvolutionTable
-          entries={evolution?.ranking ?? []}
+          entries={hasPair ? evolution?.ranking ?? [] : []}
           limit={limit}
           emptyDescription={
             hasPair

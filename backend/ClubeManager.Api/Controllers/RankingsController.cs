@@ -36,7 +36,14 @@ public class RankingsController(RankingService rankingService) : ControllerBase
         [FromQuery] Guid? comparedSeasonId,
         CancellationToken ct)
     {
-        return Ok(await rankingService.GetEvolutionRankingAsync(seasonId, baseSeasonId, comparedSeasonId, ct));
+        try
+        {
+            return Ok(await rankingService.GetEvolutionRankingAsync(seasonId, baseSeasonId, comparedSeasonId, ct));
+        }
+        catch (ArgumentException ex)
+        {
+            return BadRequest(new { message = ex.Message });
+        }
     }
 
     [HttpGet("tiers")]

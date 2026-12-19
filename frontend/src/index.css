@@ -1211,6 +1211,10 @@ h3 {
   opacity: 0.6;
 }
 
+.evolution-compare option:disabled {
+  color: var(--muted-2);
+}
+
 .evolution-compare-arrow {
   display: grid;
   place-items: center;

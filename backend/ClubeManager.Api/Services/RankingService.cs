@@ -279,6 +279,12 @@ public class RankingService(AppDbContext db)
                 .FirstOrDefaultAsync(ct);
         }
 
+        if (baseSeason is not null && baseSeason.Number >= compared.Number)
+        {
+            throw new ArgumentException(
+                "A temporada base (De) deve ser anterior à temporada comparada (Para).");
+        }
+
         var comparedDto = new SeasonDto(
             compared.Id,
             compared.Number,
